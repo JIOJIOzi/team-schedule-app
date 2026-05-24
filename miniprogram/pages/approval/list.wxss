@@ -1,0 +1,188 @@
+/* pages/approval/list.wxss — 手绘草稿风 */
+page { background: #fffef7; }
+.container { padding-bottom: 60rpx; }
+
+/* ── Tabs ── */
+.tab-bar {
+  display: flex;
+  background: #fff;
+  border-bottom: 5rpx solid #1a1a2e;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #aaa;
+  position: relative;
+}
+.tab-item.active { color: #FF6000; }
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -5rpx;
+  left: 15%;
+  width: 70%;
+  height: 6rpx;
+  background: #FF6000;
+  border-radius: 4rpx;
+}
+
+/* ── 审批卡片 ── */
+.approval-card {
+  background: #fff;
+  border: 5rpx solid #1a1a2e;
+  border-radius: 16rpx 8rpx 14rpx 10rpx;
+  box-shadow: 6rpx 6rpx 0 #1a1a2e;
+  margin: 20rpx 24rpx;
+  padding: 28rpx;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+.applicant-info { display: flex; align-items: center; flex: 1; flex-wrap: wrap; }
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+.applicant-name { font-size: 30rpx; font-weight: 700; color: #1a1a2e; }
+
+.card-time {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  font-weight: 600;
+}
+.time-icon { margin-right: 8rpx; }
+.reason-text { color: #999; font-size: 24rpx; margin-left: 8rpx; }
+
+/* 已读记录 */
+.my-read-record {
+  background: #dde8ff;
+  border: 3rpx solid #0055ff;
+  border-radius: 8rpx;
+  padding: 10rpx 16rpx;
+  font-size: 24rpx;
+  color: #0033bb;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+.read-label { margin-right: 8rpx; }
+.read-msg   { flex: 1; }
+
+/* ── 审批链 dots ── */
+.chain-preview {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin: 12rpx 0;
+  flex-wrap: wrap;
+}
+.chain-dot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+.chain-dot {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 3rpx solid #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 700;
+  box-shadow: 3rpx 3rpx 0 #1a1a2e;
+}
+.chain-dot.done   { background: #00b86b; color: #fff; border-color: #007a47; box-shadow: 3rpx 3rpx 0 #007a47; }
+.chain-dot.active { background: #0055ff; color: #fff; border-color: #0033bb; box-shadow: 3rpx 3rpx 0 #0033bb; }
+.chain-dot.wait   { background: #e8e8e8; color: #999; border-color: #ccc;    box-shadow: 3rpx 3rpx 0 #ccc; }
+.chain-name {
+  font-size: 20rpx;
+  color: #999;
+  text-align: center;
+  max-width: 80rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rel-time { font-size: 22rpx; color: #bbb; }
+
+.action-hint { margin-top: 12rpx; }
+.hint-text { font-size: 24rpx; color: #0055ff; font-weight: 700; }
+
+/* ── 内联确认区 ── */
+.inline-confirm { margin-top: 20rpx; }
+.inline-confirm-divider {
+  height: 3rpx;
+  background: repeating-linear-gradient(
+    90deg, #FF6000 0, #FF6000 12rpx, transparent 12rpx, transparent 24rpx
+  );
+  margin-bottom: 20rpx;
+}
+.inline-confirm-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+.inline-confirm-title::before {
+  content: '';
+  display: block;
+  width: 8rpx;
+  height: 28rpx;
+  background: #FF6000;
+  border-radius: 4rpx;
+  flex-shrink: 0;
+}
+.inline-msg-input {
+  width: 100%;
+  min-height: 88rpx;
+  background: #fffef7;
+  border: 4rpx solid #FF6000;
+  border-radius: 8rpx 4rpx 8rpx 4rpx;
+  padding: 18rpx;
+  font-size: 26rpx;
+  color: #1a1a2e;
+  box-sizing: border-box;
+  margin-bottom: 20rpx;
+}
+.inline-confirm-btn {
+  width: 100%;
+  border: 5rpx solid #007a47;
+  border-radius: 12rpx 8rpx 12rpx 8rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  padding: 22rpx;
+  background: #00b86b;
+  color: #fff;
+  box-shadow: 6rpx 6rpx 0 #007a47;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.inline-confirm-btn::after { border: none; }
+.inline-confirm-btn[disabled] { opacity: 0.5; }

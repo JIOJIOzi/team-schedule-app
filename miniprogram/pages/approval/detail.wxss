@@ -1,0 +1,170 @@
+/* pages/approval/detail.wxss — 手绘草稿风 */
+page { background: #fffef7; }
+.container { padding-bottom: 60rpx; }
+
+/* ── 信息卡片 ── */
+.info-card { padding: 28rpx; }
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.applicant-row { display: flex; align-items: baseline; }
+.applicant-name { font-size: 34rpx; font-weight: 700; color: #1a1a2e; }
+.sub-text { font-size: 24rpx; color: #aaa; margin-left: 8rpx; }
+.tag-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+.tag-wrap .tag { padding: 2rpx 12rpx; }
+
+.info-row { display: flex; align-items: flex-start; margin-bottom: 14rpx; }
+.info-icon { margin-right: 12rpx; font-size: 28rpx; flex-shrink: 0; }
+.info-text { font-size: 28rpx; color: #333; line-height: 1.5; flex: 1; font-weight: 600; }
+
+/* ── 无审批链提示 ── */
+.no-chain-tip {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #00b86b;
+  padding: 8rpx 0 20rpx;
+}
+
+/* ── 审批时间线 ── */
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.section-title::before {
+  content: '';
+  display: block;
+  width: 8rpx;
+  height: 32rpx;
+  background: #FF6000;
+  border-radius: 4rpx;
+  flex-shrink: 0;
+}
+
+.approval-timeline { padding-left: 4rpx; }
+.timeline-item { display: flex; margin-bottom: 0; }
+
+.timeline-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.timeline-dot {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  border: 4rpx solid #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 700;
+  box-shadow: 4rpx 4rpx 0 #1a1a2e;
+  flex-shrink: 0;
+}
+.timeline-dot.done   { background: #00b86b; color: #fff; border-color: #007a47; box-shadow: 4rpx 4rpx 0 #007a47; }
+.timeline-dot.active { background: #0055ff; color: #fff; border-color: #0033bb; box-shadow: 4rpx 4rpx 0 #0033bb; }
+.timeline-dot.wait   { background: #e8e8e8; color: #999; border-color: #ccc;    box-shadow: 4rpx 4rpx 0 #ccc; }
+
+.timeline-line {
+  width: 4rpx;
+  flex: 1;
+  min-height: 40rpx;
+  background: repeating-linear-gradient(
+    to bottom,
+    #ccc 0, #ccc 10rpx,
+    transparent 10rpx, transparent 20rpx
+  );
+  margin: 6rpx 0;
+}
+
+.timeline-content { flex: 1; }
+.tl-header { display: flex; align-items: center; gap: 12rpx; margin-bottom: 6rpx; }
+.tl-level  { font-size: 22rpx; color: #aaa; font-weight: 700; }
+.tl-name   { font-size: 30rpx; font-weight: 700; color: #1a1a2e; }
+
+.tl-status { font-size: 26rpx; font-weight: 700; margin-bottom: 8rpx; }
+.tl-status.done    { color: #00b86b; }
+.tl-status.pending { color: #0055ff; }
+.tl-status.waiting { color: #ccc; }
+
+/* 确认留言气泡 */
+.read-bubble {
+  display: flex;
+  align-items: center;
+  background: #dde8ff;
+  border: 3rpx solid #0055ff;
+  border-radius: 8rpx 4rpx 8rpx 4rpx;
+  padding: 8rpx 16rpx;
+  margin-top: 8rpx;
+  flex-wrap: wrap;
+}
+.read-bubble-msg  { font-size: 24rpx; font-weight: 700; color: #0055ff; }
+.read-bubble-time { font-size: 22rpx; color: #6688cc; }
+
+/* ── 操作区（橙色边） ── */
+.action-card {
+  border-color: #FF6000 !important;
+  box-shadow: 6rpx 6rpx 0 #cc4d00 !important;
+}
+.message-input {
+  width: 100%;
+  min-height: 100rpx;
+  background: #fffef7;
+  border: 4rpx solid #FF6000;
+  border-radius: 8rpx 4rpx 8rpx 4rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  color: #1a1a2e;
+  box-sizing: border-box;
+  margin-bottom: 24rpx;
+}
+.confirm-btn {
+  width: 100%;
+  border: 5rpx solid #007a47;
+  border-radius: 12rpx 8rpx 12rpx 8rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  padding: 24rpx;
+  background: #00b86b;
+  color: #fff;
+  box-shadow: 6rpx 6rpx 0 #007a47;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.confirm-btn::after  { border: none; }
+.confirm-btn[disabled] { opacity: 0.5; }
+
+/* ── 已确认卡片（绿色边） ── */
+.already-read-card {
+  border-color: #007a47 !important;
+  box-shadow: 6rpx 6rpx 0 #007a47 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 32rpx;
+  text-align: center;
+}
+.read-icon { font-size: 80rpx; margin-bottom: 16rpx; }
+.already-read-text {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #00b86b;
+}

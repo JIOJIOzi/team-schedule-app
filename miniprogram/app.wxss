@@ -1,0 +1,148 @@
+/* app.wxss — 手绘草稿风全局设计系统 */
+page {
+  background-color: #fffef7;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  color: #1a1a2e;
+  box-sizing: border-box;
+}
+
+/* ── CARD ── */
+.card {
+  background: #fff;
+  border: 5rpx solid #1a1a2e;
+  border-radius: 16rpx 8rpx 14rpx 10rpx;
+  box-shadow: 6rpx 6rpx 0 #1a1a2e;
+  margin: 20rpx 24rpx;
+  padding: 28rpx;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 5rpx solid #1a1a2e;
+  border-radius: 12rpx 8rpx 12rpx 8rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  outline: none;
+  box-shadow: 6rpx 6rpx 0 #1a1a2e;
+  line-height: 1.4;
+}
+.btn::after { border: none; }
+.btn[disabled] { opacity: 0.5; }
+.btn-primary { background: #0055ff; color: #fff; }
+.btn-outline  { background: #fffef7; color: #0055ff; border-color: #0055ff; box-shadow: 6rpx 6rpx 0 #0033bb; }
+.btn-danger   { background: #ff2244; color: #fff; }
+.btn-success  { background: #00b86b; color: #fff; border-color: #007a47; box-shadow: 6rpx 6rpx 0 #007a47; }
+.btn-gray     { background: #fffef7; color: #1a1a2e; }
+
+/* ── INPUT ── */
+.input-field {
+  display: block;
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #1a1a2e;
+  background: #fffef7;
+  border: 4rpx solid #1a1a2e;
+  border-radius: 8rpx 4rpx 8rpx 4rpx;
+  box-sizing: border-box;
+}
+textarea.input-field {
+  height: auto;
+  min-height: 120rpx;
+  line-height: 1.6;
+  padding: 20rpx;
+}
+
+/* ── TAGS ── */
+.tag {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  border: 3rpx solid #1a1a2e;
+  border-radius: 8rpx 4rpx 8rpx 4rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  box-shadow: 3rpx 3rpx 0 #1a1a2e;
+}
+.tag-pending  { background: #ffeeaa; color: #996600; border-color: #996600; box-shadow: 3rpx 3rpx 0 #996600; }
+.tag-approved { background: #c8ffd5; color: #006622; border-color: #006622; box-shadow: 3rpx 3rpx 0 #006622; }
+.tag-leave    { background: #ffd5d5; color: #cc0000; border-color: #cc0000; box-shadow: 3rpx 3rpx 0 #cc0000; }
+.tag-fish     { background: #d5e5ff; color: #0033bb; border-color: #0033bb; box-shadow: 3rpx 3rpx 0 #0033bb; }
+.tag-out      { background: #ffe8c8; color: #bb4400; border-color: #bb4400; box-shadow: 3rpx 3rpx 0 #bb4400; }
+.tag-other    { background: #e8e8e8; color: #444;    border-color: #888;    box-shadow: 3rpx 3rpx 0 #888;   }
+.tag-play     { background: #f3e5f5; color: #6a0080; border-color: #6a0080; box-shadow: 3rpx 3rpx 0 #6a0080; }
+
+/* ── STRIPE DECORATION ── */
+.stripe {
+  height: 8rpx;
+  background: repeating-linear-gradient(
+    90deg,
+    #0055ff 0, #0055ff 28rpx,
+    #FF6000 28rpx, #FF6000 56rpx
+  );
+  flex-shrink: 0;
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  padding: 28rpx 24rpx 8rpx;
+}
+
+/* ── SECTION TITLE (左侧橙色竖条) ── */
+.stitle {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.stitle::before {
+  content: '';
+  display: block;
+  width: 8rpx;
+  height: 32rpx;
+  background: #FF6000;
+  border-radius: 4rpx;
+  flex-shrink: 0;
+}
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+  color: #bbb;
+  font-size: 28rpx;
+  gap: 16rpx;
+}
+.empty-state .empty-icon { font-size: 80rpx; }
+
+/* ── LOADING ── */
+.loading-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+  color: #bbb;
+  font-size: 26rpx;
+}
+
+/* ── UTILS ── */
+.row         { display: flex; flex-direction: row; align-items: center; }
+.row-between { display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+.col         { display: flex; flex-direction: column; }
+.flex1       { flex: 1; }
+.divider     { height: 3rpx; background: #e0d8c8; margin: 0 0 0 0; border: none; }

@@ -1,0 +1,99 @@
+<!-- pages/approval/detail.wxml -->
+<view class="container" wx:if="{{request}}">
+
+  <!-- ① 日程信息卡片（左彩色边） -->
+  <view class="card info-card" style="border-left: 8rpx solid {{typeInfo.color}};">
+    <view class="card-top">
+      <view class="applicant-row">
+        <text class="applicant-name">{{request.applicantNickName}}</text>
+        <text class="sub-text">的申请</text>
+      </view>
+      <view class="tag-wrap">
+        <text class="tag {{typeInfo.tagClass}}">{{typeInfo.label}}</text>
+        <text class="tag {{request.status === 'approved' ? 'tag-approved' : 'tag-pending'}}">
+          {{request.status === 'approved' ? '✓ 已生效' : '⏳ 待审批'}}
+        </text>
+      </view>
+    </view>
+
+    <view class="info-row">
+      <text class="info-icon">⏰</text>
+      <text class="info-text">{{request.scheduleData.startTimeStr}} → {{request.scheduleData.endTimeStr}}</text>
+    </view>
+    <view class="info-row" wx:if="{{request.scheduleData.reason}}">
+      <text class="info-icon">📝</text>
+      <text class="info-text">{{request.scheduleData.reason}}</text>
+    </view>
+  </view>
+
+  <!-- ② 审批进度 -->
+  <view class="card">
+    <view class="section-title">审批进度</view>
+
+    <view wx:if="{{request.approversChain.length === 0}}" class="no-chain-tip">
+      🎉 无需审批，日程直接生效
+    </view>
+
+    <view class="approval-timeline">
+      <view wx:for="{{request.approversChain}}" wx:key="level" class="timeline-item">
+
+        <!-- 左侧：圆点 + 竖线 -->
+        <view class="timeline-left">
+          <view class="timeline-dot {{item.status === 'done' ? 'done' : item.status === 'pending' ? 'active' : 'wait'}}">
+            <text wx:if="{{item.status === 'done'}}">✓</text>
+            <text wx:elif="{{item.status === 'pending'}}">👀</text>
+            <text wx:else>{{item.level}}</text>
+          </view>
+          <view class="timeline-line" wx:if="{{index < request.approversChain.length - 1}}"></view>
+        </view>
+
+        <!-- 右侧：审批人信息 -->
+        <view class="timeline-content" style="padding-bottom:{{index < request.approversChain.length - 1 ? '28rpx' : '0'}}">
+          <view class="tl-header">
+            <text class="tl-level">第 {{item.level}} 级</text>
+            <text class="tl-name">{{item.approverNickName}}</text>
+          </view>
+          <view class="tl-status {{item.status === 'done' ? 'done' : item.status === 'pending' ? 'pending' : 'waiting'}}">
+            <text wx:if="{{item.status === 'done'}}">✓ 已知晓</text>
+            <text wx:elif="{{item.status === 'pending'}}">⌛ 等待确认中...</text>
+            <text wx:else>💤 待激活</text>
+          </view>
+          <!-- 确认留言气泡 -->
+          <view wx:if="{{item.status === 'done' && item.message}}" class="read-bubble">
+            <text class="read-bubble-msg">"{{item.message}}"</text>
+            <text class="read-bubble-time"> · {{item.readTimeStr}}</text>
+          </view>
+        </view>
+
+      </view>
+    </view>
+  </view>
+
+  <!-- ③ 操作区：轮到我且未确认 -->
+  <view class="card action-card" wx:if="{{isMyTurn && !alreadyRead}}">
+    <view class="section-title">确认已知晓 👀</view>
+    <textarea
+      class="message-input"
+      placeholder='可选填留言，如"明白了，继续摸"'
+      placeholder-style="font-size:26rpx;color:#bbb;"
+      maxlength="100"
+      auto-height
+      value="{{message}}"
+      bindinput="onMessageInput"
+    />
+    <button
+      class="confirm-btn"
+      disabled="{{submitting}}"
+      bindtap="markRead"
+    >{{submitting ? '提交中...' : '✓  知 道 了 ！'}}</button>
+  </view>
+
+  <!-- ④ 已确认提示 -->
+  <view class="card already-read-card" wx:elif="{{alreadyRead}}">
+    <text class="read-icon">✅</text>
+    <text class="already-read-text">您已确认，可以继续摸了</text>
+  </view>
+
+</view>
+
+<view wx:if="{{!request}}" class="loading-wrap">加载中...</view>

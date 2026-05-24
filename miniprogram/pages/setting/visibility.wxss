@@ -1,0 +1,191 @@
+/* pages/setting/visibility.wxss — 手绘草稿风 */
+page { background: #fffef7; }
+.container { padding-bottom: 60rpx; }
+
+/* ── 个人信息卡片 ── */
+.profile-card { padding: 32rpx; }
+.section-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.section-title::before {
+  content: '';
+  display: block;
+  width: 8rpx;
+  height: 28rpx;
+  background: #FF6000;
+  border-radius: 4rpx;
+  flex-shrink: 0;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+  margin-bottom: 28rpx;
+}
+.avatar-btn {
+  position: relative;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  overflow: visible;
+  padding: 0;
+  background: transparent;
+  border: none;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.avatar-btn::after { border: none; }
+.profile-avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  border: 4rpx solid #1a1a2e;
+  box-shadow: 4rpx 4rpx 0 #1a1a2e;
+  background: #dde8ff;
+  display: block;
+}
+.avatar-badge {
+  position: absolute;
+  bottom: -4rpx; right: -4rpx;
+  width: 36rpx; height: 36rpx;
+  background: #FF6000;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3rpx solid #fffef7;
+}
+.profile-fields { flex: 1; }
+.field-label { font-size: 24rpx; color: #999; font-weight: 700; margin-bottom: 8rpx; }
+.nick-input {
+  width: 100%;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  border-bottom: 3rpx dashed #ccc;
+  padding-bottom: 8rpx;
+}
+.profile-save-btn {
+  width: 100%;
+  border: 5rpx solid #0033bb;
+  border-radius: 12rpx 8rpx 12rpx 8rpx;
+  padding: 22rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  background: #0055ff;
+  color: #fff;
+  box-shadow: 6rpx 6rpx 0 #0033bb;
+}
+.profile-save-btn::after { border: none; }
+.profile-save-btn[disabled] { opacity: 0.5; }
+
+/* ── 分区标题 ── */
+.section-header {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #FF6000;
+  padding: 24rpx 24rpx 8rpx;
+  letter-spacing: 2rpx;
+}
+.section-desc {
+  font-size: 24rpx;
+  color: #bbb;
+  padding: 0 24rpx 16rpx;
+}
+
+/* ── 可见性群组卡片 ── */
+.group-section {
+  background: #fff;
+  border: 5rpx solid #1a1a2e;
+  border-radius: 16rpx 8rpx 14rpx 10rpx;
+  box-shadow: 6rpx 6rpx 0 #1a1a2e;
+  margin: 12rpx 24rpx;
+  overflow: hidden;
+}
+.group-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+}
+.group-name { font-size: 30rpx; font-weight: 700; color: #1a1a2e; }
+.expand-arrow { font-size: 28rpx; color: #FF6000; font-weight: 700; }
+
+.members-list { padding: 0 16rpx 16rpx; }
+.no-member { font-size: 26rpx; color: #bbb; text-align: center; padding: 32rpx; }
+.member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 8rpx;
+  border-top: 3rpx dashed #e0d8c8;
+}
+.member-info { display: flex; align-items: center; flex: 1; }
+.member-avatar {
+  width: 60rpx; height: 60rpx;
+  border-radius: 50%;
+  border: 3rpx solid #1a1a2e;
+  box-shadow: 3rpx 3rpx 0 #1a1a2e;
+  margin-right: 16rpx;
+  background: #dde8ff;
+}
+.member-name { font-size: 28rpx; font-weight: 700; color: #1a1a2e; }
+
+.scope-picker {
+  display: flex;
+  align-items: center;
+  background: #fffef7;
+  border: 3rpx solid #0055ff;
+  border-radius: 8rpx 4rpx 8rpx 4rpx;
+  padding: 8rpx 16rpx;
+  box-shadow: 3rpx 3rpx 0 #0033bb;
+  max-width: 240rpx;
+}
+.scope-text {
+  font-size: 22rpx;
+  color: #0055ff;
+  font-weight: 700;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.picker-arrow { font-size: 24rpx; color: #0055ff; margin-left: 8rpx; }
+
+/* ── 保存按钮区 ── */
+.save-wrap { padding: 16rpx 24rpx 8rpx; }
+.save-btn {
+  width: 100%;
+  border: 5rpx solid #007a47;
+  border-radius: 12rpx 8rpx 12rpx 8rpx;
+  padding: 22rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  background: #00b86b;
+  color: #fff;
+  box-shadow: 6rpx 6rpx 0 #007a47;
+}
+.save-btn::after { border: none; }
+
+/* ── 审批流入口卡片 ── */
+.nav-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 24rpx;
+  padding: 28rpx 32rpx;
+}
+.nav-content { flex: 1; }
+.nav-title { font-size: 30rpx; font-weight: 700; color: #1a1a2e; display: block; }
+.nav-desc { font-size: 24rpx; color: #999; display: block; margin-top: 6rpx; }
+.nav-arrow { font-size: 40rpx; color: #FF6000; font-weight: 700; }

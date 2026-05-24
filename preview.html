@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>摸鱼日程 · 预览 🐟</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#0055FF;--orange:#FF6000;--dark:#1a1a2e;
+  --lblue:#dde8ff;--lorange:#fff0e6;--lyellow:#fff9cc;
+  --green:#00b86b;--red:#ff2244;--paper:#fffef7;
+}
+body{
+  background:#0e0e1a;
+  background-image:radial-gradient(circle,rgba(255,255,255,.13) 1px,transparent 1px);
+  background-size:26px 26px;
+  min-height:100vh;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:28px 16px 40px;
+  font-family:'Caveat','Comic Sans MS','Chalkboard SE',cursive;
+}
+/* ── LAYOUT ── */
+.layout{display:flex;gap:24px;align-items:flex-start;}
+
+/* ── PHONE ── */
+.phone{
+  width:375px;height:812px;
+  background:var(--paper);
+  border:5px solid var(--dark);
+  border-radius:44px 40px 46px 42px/42px 46px 40px 44px;
+  box-shadow:6px 6px 0 var(--orange),11px 11px 0 var(--blue),0 24px 60px rgba(0,0,0,.55);
+  overflow:hidden;display:flex;flex-direction:column;position:relative;flex-shrink:0;
+}
+/* status */
+.sb{height:42px;background:var(--blue);display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#fff;font-size:14px;font-weight:700;flex-shrink:0;border-bottom:3px solid var(--dark);}
+/* nav */
+.nb{height:48px;background:var(--blue);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;border-bottom:3px solid var(--dark);}
+#nbk{position:absolute;left:8px;color:#fff;font-size:28px;font-weight:700;cursor:pointer;padding:6px;display:none;line-height:1;}
+#ntt{color:#fff;font-size:20px;font-weight:700;}
+/* page area */
+.pb{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--paper);}
+.pb::-webkit-scrollbar{display:none;}
+/* tabbar */
+.tabbar{height:74px;background:#fff;border-top:3px solid var(--dark);display:flex;flex-shrink:0;padding-bottom:10px;}
+.ti{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding-top:8px;cursor:pointer;position:relative;}
+.ti-i{font-size:20px;line-height:1;}
+.ti-l{font-size:11px;color:#aaa;font-weight:700;}
+.ti.act .ti-l{color:var(--orange);}
+.ti.act::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:4px;background:var(--orange);border-radius:0 0 4px 4px;}
+/* ── SKETCH CARD ── */
+.card{background:#fff;border:2.5px solid var(--dark);border-radius:8px 4px 7px 5px/5px 7px 4px 8px;box-shadow:3px 3px 0 var(--dark);margin:10px 12px;padding:14px;}
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;border:2.5px solid var(--dark);border-radius:6px 4px 5px 4px;padding:8px 18px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;outline:none;box-shadow:3px 3px 0 var(--dark);transition:transform .1s,box-shadow .1s;letter-spacing:.3px;}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--dark);}
+.bp{background:var(--blue);color:#fff;}
+.bo{background:var(--orange);color:#fff;}
+.bg2{background:var(--green);color:#fff;}
+.bs{background:var(--paper);color:var(--dark);}
+.bw{width:100%;border-radius:6px;padding:14px;font-size:16px;}
+.bsm{padding:4px 12px;font-size:12px;border-radius:20px;}
+/* ── TAGS / STICKERS ── */
+.tag{display:inline-block;padding:2px 8px;border:2px solid var(--dark);border-radius:4px 2px 4px 2px;font-size:12px;font-weight:700;box-shadow:2px 2px 0 var(--dark);}
+.tl{background:#ffd5d5;color:#cc0000;}
+.tf{background:#d5e5ff;color:#0033bb;}
+.to{background:#ffe8c8;color:#bb4400;}
+.tx{background:#e8e8e8;color:#444;}
+.tp{background:#ffeeaa;color:#996600;}
+.ta{background:#c8ffd5;color:#006622;}
+/* ── INPUTS ── */
+input,textarea,select{width:100%;padding:8px 10px;border:2px solid var(--dark);border-radius:4px 2px 4px 2px;font-size:14px;font-weight:600;color:var(--dark);background:var(--paper);outline:none;font-family:inherit;transition:border-color .15s;}
+input:focus,textarea:focus{border-color:var(--blue);background:#fff;}
+textarea{resize:none;}
+/* ── TABS ── */
+.tabs{display:flex;background:#fff;border-bottom:2.5px solid var(--dark);}
+.tab{flex:1;text-align:center;padding:12px 0;font-size:14px;font-weight:700;color:#aaa;cursor:pointer;position:relative;}
+.tab.act{color:var(--orange);}
+.tab.act::after{content:'';position:absolute;bottom:-2.5px;left:15%;width:70%;height:3px;background:var(--orange);border-radius:2px;}
+/* ── GROUP TABS ── */
+.gtabs{display:flex;gap:8px;padding:10px 12px;background:#fff;overflow-x:auto;border-bottom:2.5px solid var(--dark);}
+.gtabs::-webkit-scrollbar{display:none;}
+.gtab{padding:5px 14px;border:2px solid var(--dark);border-radius:20px;font-size:13px;font-weight:700;color:#666;background:var(--paper);white-space:nowrap;cursor:pointer;flex-shrink:0;box-shadow:2px 2px 0 var(--dark);transition:transform .1s;}
+.gtab:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--dark);}
+.gtab.act{background:var(--blue);color:#fff;border-color:var(--blue);}
+/* ── CALENDAR ── */
+.mnav{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#fff;border-bottom:2px dashed #e0d8c8;}
+.marr{font-size:22px;font-weight:700;color:var(--blue);cursor:pointer;padding:3px 12px;border:2px solid var(--blue);border-radius:6px;box-shadow:2px 2px 0 var(--blue);background:var(--lblue);line-height:1.4;}
+.mttl{font-size:19px;font-weight:700;color:var(--dark);}
+.wrow{display:flex;background:#fff;padding:2px 4px;border-bottom:1px solid #f0e8d8;}
+.wc{flex:1;text-align:center;padding:5px 0;font-size:12px;font-weight:700;color:#aaa;}
+.wc.we{color:var(--orange);}
+.cgrid{display:flex;flex-wrap:wrap;background:#fff;padding:2px 4px 4px;}
+.dc{width:calc(100%/7);display:flex;flex-direction:column;align-items:center;padding:3px 0;cursor:pointer;min-height:42px;}
+.dn{font-size:14px;font-weight:700;color:var(--dark);line-height:26px;width:26px;height:26px;text-align:center;border-radius:50%;transition:all .1s;}
+.dc.td .dn{background:var(--blue);color:#fff;border:2px solid var(--dark);box-shadow:2px 2px 0 var(--dark);}
+.dc.sel .dn{background:var(--orange);color:#fff;border:2px solid var(--dark);box-shadow:2px 2px 0 var(--dark);}
+.dc.om .dn{color:#ccc;font-weight:400;}
+.dots{display:flex;gap:2px;height:6px;align-items:center;margin-top:1px;}
+.dot{width:5px;height:5px;border-radius:50%;border:1.5px solid rgba(0,0,0,.25);}
+/* ── APPROVAL CARD ── */
+.acard{background:#fff;border:2.5px solid var(--dark);border-radius:8px 4px 7px 5px/5px 7px 4px 8px;box-shadow:3px 3px 0 var(--dark);margin:10px 12px;padding:14px;cursor:pointer;transition:transform .1s,box-shadow .1s;}
+.acard:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--dark);}
+/* ── TIMELINE ── */
+.tli{display:flex;gap:10px;margin-bottom:2px;}
+.tld{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--dark);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.tlline{width:2px;flex:1;min-height:20px;background:repeating-linear-gradient(to bottom,#ccc,#ccc 5px,transparent 5px,transparent 10px);margin:2px 0;}
+/* ── MEMBER ROW ── */
+.mrow{display:flex;align-items:center;padding:9px 14px;border-top:1.5px dashed #e0d8c8;}
+.mav{width:32px;height:32px;border-radius:50%;border:2px solid var(--dark);background:var(--lblue);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-right:10px;flex-shrink:0;color:var(--blue);box-shadow:2px 2px 0 var(--dark);}
+.mnm{flex:1;font-size:14px;font-weight:700;color:var(--dark);}
+/* ── LEVEL CARD ── */
+.lcard{display:flex;align-items:center;background:var(--lblue);border:2px solid var(--dark);border-radius:6px;padding:10px 12px;margin-bottom:10px;border-left:5px solid var(--blue);box-shadow:3px 3px 0 var(--dark);}
+.lbadge{background:var(--blue);color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;margin-right:10px;font-weight:700;border:1.5px solid var(--dark);}
+/* ── EMPTY ── */
+.empty{display:flex;flex-direction:column;align-items:center;padding:48px 20px;gap:10px;}
+.empty-ico{font-size:52px;}
+.empty-txt{font-size:16px;font-weight:700;color:#bbb;}
+/* ── TOAST ── */
+#toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--dark);color:#fff;padding:12px 22px;border-radius:8px;border:3px solid var(--orange);box-shadow:4px 4px 0 var(--orange);font-size:16px;font-weight:700;z-index:9999;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;}
+#toast.show{opacity:1;}
+/* ── OVERLAY PICKER ── */
+.ov{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:flex-end;}
+.opanel{width:100%;background:var(--paper);border-top:3px solid var(--dark);border-radius:20px 20px 0 0;max-height:65%;display:flex;flex-direction:column;animation:sup .25s ease;}
+@keyframes sup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.ohead{padding:14px 18px 10px;font-size:18px;font-weight:700;text-align:center;border-bottom:2px dashed #d8d0c0;color:var(--dark);}
+.olist{flex:1;overflow-y:auto;}
+.oitem{display:flex;align-items:center;padding:12px 16px;border-bottom:1px dashed #e8e0d0;cursor:pointer;}
+.oitem:hover{background:var(--lblue);}
+/* ── GROUP SECTION ── */
+.grpsec{background:#fff;margin:10px 12px;border-radius:8px 4px 7px 5px;border:2.5px solid var(--dark);box-shadow:3px 3px 0 var(--dark);overflow:hidden;}
+.grphd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;}
+/* ── DECO STRIPE ── */
+.stripe{height:4px;background:repeating-linear-gradient(90deg,var(--blue),var(--blue) 14px,var(--orange) 14px,var(--orange) 28px);flex-shrink:0;}
+/* ── SCOPE SELECT ── */
+.sscope{width:auto!important;padding:3px 6px!important;font-size:12px!important;border-color:var(--blue)!important;background:var(--lblue)!important;color:var(--blue)!important;cursor:pointer;}
+/* ── FORM ROW ── */
+.fr{display:flex;align-items:center;padding:10px 0;border-bottom:1.5px dashed #d8d0c0;}
+.fl{width:72px;font-size:14px;font-weight:700;color:#888;flex-shrink:0;}
+/* ── SIDEBAR ── */
+.sidebar{width:196px;flex-shrink:0;display:flex;flex-direction:column;gap:16px;}
+.sticky{border:2.5px solid var(--dark);border-radius:4px 8px 6px 4px;box-shadow:4px 4px 0 var(--dark);padding:14px 14px 16px;font-size:13px;line-height:1.85;color:var(--dark);}
+.sticky.y{background:#fff9cc;transform:rotate(-1.8deg);}
+.sticky.b{background:var(--lblue);transform:rotate(1.2deg);}
+.sticky.o{background:var(--lorange);transform:rotate(-0.7deg);}
+.sticky h3{font-size:18px;font-weight:700;margin-bottom:8px;border-bottom:2px dashed var(--dark);padding-bottom:4px;}
+.sticky .item{padding:1px 0;font-size:13px;}
+.rbtn{width:100%;padding:11px;background:var(--red);color:#fff;border:2.5px solid var(--dark);border-radius:6px;box-shadow:3px 3px 0 var(--dark);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;transform:rotate(-0.5deg);transition:transform .1s,box-shadow .1s;}
+.rbtn:hover{transform:rotate(0);box-shadow:2px 2px 0 var(--dark);}
+/* ── SECTION TITLE ── */
+.stitle{font-size:15px;font-weight:700;color:#555;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.stitle::before{content:'';display:block;width:4px;height:16px;background:var(--orange);border-radius:2px;flex-shrink:0;}
+/* ── INFO BAR ── */
+.ibar{background:var(--lblue);border:2px solid var(--blue);border-radius:6px;padding:8px 12px;font-size:13px;font-weight:600;color:#0033bb;margin:8px 12px;}
+/* ── DAY PANEL ── */
+.daypanel{background:#fff;border-top:2.5px solid var(--dark);padding:12px 14px;}
+.dayrow{display:flex;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #e8e0d0;}
+/* ── CHAIN DOTS ── */
+.cdot{width:22px;height:22px;border-radius:50%;border:2px solid var(--dark);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+/* INVITE CODE */
+.invcode{font-size:26px;font-weight:700;letter-spacing:4px;color:var(--blue);}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="layout">
+  <!-- Phone -->
+  <div style="position:relative;flex-shrink:0;">
+    <div class="phone" id="phone">
+      <div class="stripe"></div>
+      <div class="sb">
+        <span id="clk">10:24</span>
+        <span style="font-size:12px;">摸鱼进行中 📡 🔋</span>
+      </div>
+      <div class="nb">
+        <span id="nbk" onclick="goBack()">‹</span>
+        <span id="ntt">摸鱼日历 📅</span>
+      </div>
+      <div class="pb" id="pb"></div>
+      <div class="tabbar" id="tbr">
+        <div class="ti act" id="ti0" onclick="nav('index')">
+          <span class="ti-i">📅</span><span class="ti-l" id="tl0">日历</span>
+        </div>
+        <div class="ti" id="ti1" onclick="nav('approval-list')">
+          <span class="ti-i">✅</span><span class="ti-l" id="tl1">审批</span>
+        </div>
+        <div class="ti" id="ti2" onclick="nav('group-manage')">
+          <span class="ti-i">👥</span><span class="ti-l" id="tl2">群组</span>
+        </div>
+        <div class="ti" id="ti3" onclick="nav('visibility')">
+          <span class="ti-i">⚙️</span><span class="ti-l" id="tl3">设置</span>
+        </div>
+      </div>
+    </div>
+    <!-- phone shadow label -->
+    <div style="text-align:center;margin-top:14px;font-family:'Caveat',cursive;font-size:13px;color:rgba(255,255,255,.35);letter-spacing:1px;">← 375 × 812 · 手绘草稿风 →</div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sticky y">
+      <h3>🐟 测试账号</h3>
+      <div class="item">👤 <b>我</b>：张小明</div>
+      <div class="item">👤 李小红（审批人）</div>
+      <div class="item">👤 王小强</div>
+    </div>
+    <div class="sticky b">
+      <h3>📦 预置数据</h3>
+      <div class="item">📋 摸鱼研发团队</div>
+      <div class="item">📅 本月3条已生效</div>
+      <div class="item">⏳ 2条待我审批</div>
+      <div class="item">🔑 邀请码：MYY666</div>
+    </div>
+    <div class="sticky o">
+      <h3>🧪 测试路径</h3>
+      <div class="item">① 日历 → 点日期 → 新建</div>
+      <div class="item">② 审批Tab → 知道了</div>
+      <div class="item">③ 设置 → 可见范围</div>
+      <div class="item">④ 设置 → 审批流程</div>
+      <div class="item">⑤ 群组 → 加入/创建</div>
+    </div>
+    <button class="rbtn" onclick="resetData()">🗑 重置所有数据</button>
+  </div>
+</div>
+
+<script>
+// ── STORE ────────────────────────────────────────────────
+const ME='user_me'
+function sv(k,v){localStorage.setItem('pv_'+k,JSON.stringify(v))}
+function ld(k){try{return JSON.parse(localStorage.getItem('pv_'+k)||'[]')}catch{return[]}}
+function getMe(){return ld('users').find(u=>u.openId===ME)}
+function getUser(id){return ld('users').find(u=>u.openId===id)}
+
+function seed(){
+  if(localStorage.getItem('pv_ok'))return
+  const y=new Date().getFullYear(),m=new Date().getMonth()
+  sv('users',[
+    {_id:'u1',openId:'user_me',nickName:'张小明',groups:['g1'],approvalFlows:{
+      leave:[{level:1,approverOpenId:'user_lxh'},{level:2,approverOpenId:'user_wxq'}],
+      fish:[{level:1,approverOpenId:'user_lxh'}],default:[]}},
+    {_id:'u2',openId:'user_lxh',nickName:'李小红',groups:['g1'],approvalFlows:{default:[{level:1,approverOpenId:'user_me'}]}},
+    {_id:'u3',openId:'user_wxq',nickName:'王小强',groups:['g1'],approvalFlows:{default:[]}}
+  ])
+  sv('groups',[{_id:'g1',groupName:'摸鱼研发团队',groupCode:'MYY666',description:'快乐摸鱼，效率第一',
+    creatorOpenId:'user_me',members:[
+      {openId:'user_me',nickName:'张小明',role:'admin'},
+      {openId:'user_lxh',nickName:'李小红',role:'member'},
+      {openId:'user_wxq',nickName:'王小强',role:'member'}]}])
+  sv('schedules',[
+    {_id:'s1',creatorOpenId:'user_me', groupId:'g1',type:'leave',startTime:new Date(y,m,8, 9).toISOString(),endTime:new Date(y,m,8, 18).toISOString(),reason:'回家探亲',status:'approved'},
+    {_id:'s2',creatorOpenId:'user_lxh',groupId:'g1',type:'fish', startTime:new Date(y,m,12,14).toISOString(),endTime:new Date(y,m,12,18).toISOString(),reason:'下午摸鱼局',status:'approved'},
+    {_id:'s3',creatorOpenId:'user_wxq',groupId:'g1',type:'out',  startTime:new Date(y,m,15,10).toISOString(),endTime:new Date(y,m,15,12).toISOString(),reason:'客户拜访',status:'approved'},
+    {_id:'s4',creatorOpenId:'user_me', groupId:'g1',type:'fish', startTime:new Date(y,m,20,13).toISOString(),endTime:new Date(y,m,20,17).toISOString(),reason:'下午摸鱼',status:'pending'},
+    {_id:'s5',creatorOpenId:'user_lxh',groupId:'g1',type:'leave',startTime:new Date(y,m,22).toISOString(),endTime:new Date(y,m,24,23,59).toISOString(),reason:'年假',status:'pending'}
+  ])
+  sv('approval_requests',[
+    {_id:'r1',applicantOpenId:'user_me',applicantNickName:'张小明',groupId:'g1',scheduleId:'s4',
+     scheduleData:{type:'fish',startTime:new Date(y,m,20,13).toISOString(),endTime:new Date(y,m,20,17).toISOString(),reason:'下午摸鱼'},
+     currentLevel:1,approversChain:[{level:1,approverOpenId:'user_lxh',approverNickName:'李小红',status:'pending'}],
+     status:'pending',createTime:new Date(y,m,18).toISOString()},
+    {_id:'r2',applicantOpenId:'user_lxh',applicantNickName:'李小红',groupId:'g1',scheduleId:'s5',
+     scheduleData:{type:'leave',startTime:new Date(y,m,22).toISOString(),endTime:new Date(y,m,24,23,59).toISOString(),reason:'年假'},
+     currentLevel:1,approversChain:[{level:1,approverOpenId:'user_me',approverNickName:'张小明',status:'pending'}],
+     status:'pending',createTime:new Date(y,m,17).toISOString()}
+  ])
+  sv('approval_read_records',[])
+  sv('user_group_visibility',[
+    {_id:'v1',userOpenId:'user_me',groupId:'g1',targetOpenId:'user_lxh',visibleScope:'all'},
+    {_id:'v2',userOpenId:'user_me',groupId:'g1',targetOpenId:'user_wxq',visibleScope:'work_hours_only'}
+  ])
+  localStorage.setItem('pv_ok','1')
+}
+
+function resetData(){
+  if(!confirm('重置所有预览数据？'))return
+  Object.keys(localStorage).filter(k=>k.startsWith('pv_')).forEach(k=>localStorage.removeItem(k))
+  seed();toast('💥 数据已重置！');nav('index')
+}
+
+// ── UTILS ────────────────────────────────────────────────
+const TM={
+  leave:{label:'请假 🏖',color:'#ff2244',tag:'tl'},
+  fish: {label:'摸鱼 🐟',color:'#0055FF',tag:'tf'},
+  out:  {label:'外出 🚗',color:'#FF6000',tag:'to'},
+  other:{label:'其他 📌',color:'#888',   tag:'tx'}
+}
+const SM={all:'全部日程',leave_only:'仅请假',fish_only:'仅摸鱼',work_hours_only:'仅工作时间',none:'完全保密'}
+
+function fD(d){if(!d)return'';const t=new Date(d);return`${t.getFullYear()}-${p2(t.getMonth()+1)}-${p2(t.getDate())}`}
+function fT(d){if(!d)return'';const t=new Date(d);return`${p2(t.getHours())}:${p2(t.getMinutes())}`}
+function fDT(d){return d?fD(d)+' '+fT(d):''}
+function p2(n){return String(n).padStart(2,'0')}
+function relT(d){const x=Date.now()-new Date(d);if(x<60000)return'刚刚';if(x<3600000)return`${Math.floor(x/60000)}分钟前`;if(x<86400000)return`${Math.floor(x/3600000)}小时前`;return`${Math.floor(x/86400000)}天前`}
+function genCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+let _tt;
+function toast(msg,ms=2200){const e=document.getElementById('toast');e.textContent=msg;e.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>e.classList.remove('show'),ms)}
+
+// ── ROUTER ───────────────────────────────────────────────
+let CP='index',hist=[],PP={}
+const TITLES={
+  index:'摸鱼日历 📅','approval-list':'审批台 🔔',visibility:'隐私设置 🔒',
+  'approval-flow':'审批流程 🔗','schedule-add':'新建日程 ✏️',
+  'approval-detail':'审批详情 📋','group-manage':'群组管理 👥'
+}
+const TABS=new Set(['index','approval-list','group-manage','visibility'])
+
+function nav(page,params={},push=true){
+  if(push&&!TABS.has(page))hist.push({page:CP,params:PP})
+  CP=page;PP=params
+  document.getElementById('ntt').textContent=TITLES[page]||page
+  const isTab=TABS.has(page)
+  document.getElementById('nbk').style.display=isTab?'none':'block'
+  document.getElementById('tbr').style.display=isTab?'flex':'none'
+  const tmap={index:0,'approval-list':1,'group-manage':2,visibility:3}
+  ;[0,1,2,3].forEach(i=>{
+    document.getElementById('ti'+i).classList.remove('act')
+    document.getElementById('tl'+i).style.color='#aaa'
+  })
+  if(tmap[page]!==undefined){
+    document.getElementById('ti'+tmap[page]).classList.add('act')
+    document.getElementById('tl'+tmap[page]).style.color='var(--orange)'
+  }
+  render(page,params)
+}
+
+function goBack(){if(hist.length){const s=hist.pop();nav(s.page,s.params,false)}else nav('index',{},false)}
+
+function render(page,params){
+  const pb=document.getElementById('pb');pb.scrollTop=0
+  const R={index:rIdx,'schedule-add':rSchedAdd,'approval-list':rAprList,'approval-detail':rAprDetail,visibility:rVisibility,'approval-flow':rAprFlow,'group-manage':rGroupMgr}
+  pb.innerHTML=(R[page]||(() => `<div class="empty"><div class="empty-ico">🚧</div><div class="empty-txt">建设中…</div></div>`))(params)
+}
+
+// ── INDEX ────────────────────────────────────────────────
+let calY=new Date().getFullYear(),calM=new Date().getMonth()+1,selD='',calG=''
+
+function rIdx(){
+  const me=getMe()
+  const groups=ld('groups').filter(g=>me.groups.includes(g._id))
+  if(!calG&&groups.length)calG=groups[0]._id
+
+  // visibility filter
+  const vis=ld('user_group_visibility').filter(v=>v.userOpenId===ME&&v.groupId===calG)
+  const vm={};vis.forEach(v=>{vm[v.targetOpenId]=v.visibleScope})
+  const scheds=ld('schedules').filter(s=>{
+    if(s.groupId!==calG||s.status!=='approved')return false
+    const d=new Date(s.startTime);if(d.getFullYear()!==calY||d.getMonth()+1!==calM)return false
+    if(s.creatorOpenId===ME)return true
+    const sc=vm[s.creatorOpenId]||'all'
+    if(sc==='none')return false;if(sc==='all')return true
+    if(sc==='leave_only')return s.type==='leave';if(sc==='fish_only')return s.type==='fish'
+    if(sc==='work_hours_only'){const sh=new Date(s.startTime).getHours(),eh=new Date(s.endTime).getHours();return sh>=9&&eh<=18}
+    return true
+  })
+  const sm={};scheds.forEach(s=>{const k=fD(new Date(s.startTime));(sm[k]=sm[k]||[]).push(s)})
+
+  const fd=new Date(calY,calM-1,1).getDay(),dim=new Date(calY,calM,0).getDate(),dip=new Date(calY,calM-1,0).getDate()
+  const td=new Date(),isT=(d)=>td.getFullYear()===calY&&td.getMonth()+1===calM&&td.getDate()===d
+  let grid=''
+  for(let i=fd-1;i>=0;i--)grid+=`<div class="dc om"><div class="dn">${dip-i}</div><div class="dots"></div></div>`
+  for(let d=1;d<=dim;d++){
+    const ds=`${calY}-${p2(calM)}-${p2(d)}`
+    const dots=(sm[ds]||[]).slice(0,3).map(s=>`<div class="dot" style="background:${TM[s.type]?.color||'#888'}"></div>`).join('')
+    grid+=`<div class="dc${isT(d)?' td':''}${selD===ds?' sel':''}" onclick="cSel('${ds}')"><div class="dn">${d}</div><div class="dots">${dots}</div></div>`
+  }
+  const rem=42-(fd+dim);for(let d=1;d<=rem;d++)grid+=`<div class="dc om"><div class="dn">${d}</div><div class="dots"></div></div>`
+
+  const gtabs=groups.map(g=>`<div class="gtab${g._id===calG?' act':''}" onclick="cGrp('${g._id}')">${g.groupName}</div>`).join('')
+    +`<div class="gtab" onclick="nav('group-manage')" style="color:var(--orange);border-color:var(--orange);">+ 群组</div>`
+
+  let dayH=''
+  if(selD){
+    const ss=sm[selD]||[]
+    dayH=`<div class="daypanel">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div style="font-size:16px;font-weight:700;color:var(--dark);">📅 ${selD}</div>
+        <button class="btn bp bsm" onclick="nav('schedule-add',{date:'${selD}',gid:'${calG}'})">✏️ 新建</button>
+      </div>
+      ${ss.length===0
+        ?`<div style="text-align:center;padding:16px 0;color:#bbb;font-size:14px;font-weight:600;">这天没人摸鱼，卷王之地 💪</div>`
+        :ss.map(s=>`<div class="dayrow">
+          <div style="width:5px;border-radius:3px;background:${TM[s.type]?.color};margin-right:10px;min-height:36px;flex-shrink:0;border:1.5px solid var(--dark);"></div>
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-size:14px;font-weight:700;">${s.creatorOpenId===ME?'我 ✋':getUser(s.creatorOpenId)?.nickName||'?'}</span>
+              <span class="tag ${TM[s.type]?.tag}">${TM[s.type]?.label}</span>
+            </div>
+            <div style="font-size:12px;color:#999;margin-top:2px;">${fT(new Date(s.startTime))} ~ ${fT(new Date(s.endTime))}${s.reason?` · ${s.reason}`:''}</div>
+          </div>
+        </div>`).join('')}
+    </div>`
+  }
+
+  return `<div class="gtabs">${gtabs}</div>
+    <div class="mnav"><span class="marr" onclick="cPrev()">‹</span><span class="mttl">${calY} 年 ${calM} 月</span><span class="marr" onclick="cNext()">›</span></div>
+    <div class="wrow">${['日','一','二','三','四','五','六'].map((w,i)=>`<div class="wc${i===0||i===6?' we':''}">${w}</div>`).join('')}</div>
+    <div class="cgrid">${grid}</div>
+    ${dayH}
+    ${!selD&&groups.length===0?`<div class="empty"><div class="empty-ico">🏝</div><div class="empty-txt" style="color:#bbb;">先去建个摸鱼群组！</div><button class="btn bp" style="margin-top:12px;" onclick="nav('group-manage')">👥 去群组管理</button></div>`:''}`
+}
+function cSel(ds){selD=ds;render('index')}
+function cGrp(id){calG=id;selD='';render('index')}
+function cPrev(){calM--;if(calM===0){calM=12;calY--};selD='';render('index')}
+function cNext(){calM++;if(calM===13){calM=1;calY++};selD='';render('index')}
+
+// ── SCHEDULE ADD ─────────────────────────────────────────
+let sf={}
+function rSchedAdd(p){
+  sf={gid:p.gid||calG,date:p.date||fD(new Date()),st:'09:00',et:'18:00',type:'leave',reason:'',edate:p.date||fD(new Date())}
+  return buildSF()
+}
+function buildSF(){
+  const me=getMe(),flows=me.approvalFlows||{},chain=(flows[sf.type]||flows['default']||[])
+  const grp=ld('groups').find(g=>g._id===sf.gid)||ld('groups')[0]
+  const mm={};if(grp)grp.members.forEach(m=>{mm[m.openId]=m.nickName})
+  const chainH=chain.length===0
+    ?`<div style="background:#c8ffd5;border:2px solid var(--dark);border-radius:6px;padding:10px 14px;display:flex;align-items:center;gap:8px;box-shadow:2px 2px 0 var(--dark);"><span style="font-size:20px;">⚡</span><span style="font-size:14px;font-weight:700;color:#006622;">无需审批，提交直接生效！</span></div>`
+    :chain.map((it,i)=>`<div style="display:flex;align-items:center;padding:9px 0;${i<chain.length-1?'border-bottom:1.5px dashed #d8d0c0':''};">
+        <div style="background:var(--blue);color:#fff;border:2px solid var(--dark);border-radius:4px;font-size:11px;font-weight:700;padding:3px 8px;margin-right:10px;box-shadow:2px 2px 0 var(--dark);">第${it.level}级</div>
+        <div><div style="font-size:14px;font-weight:700;">${mm[it.approverOpenId]||it.approverOpenId}</div><div style="font-size:12px;color:#999;">→ 点击"知道了"即通过</div></div>
+        <div style="margin-left:auto;font-size:18px;">${i===0?'👀':'👌'}</div>
+      </div>`).join('')
+    +`<div style="margin-top:10px;background:var(--lblue);border:1.5px dashed var(--blue);border-radius:6px;padding:8px 12px;font-size:13px;color:#0033bb;font-weight:600;">全部审批人"知道了"后自动生效 🎉</div>`
+  return `<div>
+    <div style="font-size:22px;font-weight:700;color:var(--dark);padding:14px 12px 4px;">✏️ 新建日程</div>
+    <div class="card">
+      <div class="fr"><span class="fl">类型</span>
+        <select onchange="sfT(this.value)" style="flex:1;border:none;background:transparent;font-size:14px;cursor:pointer;font-weight:700;padding:0;">
+          ${Object.entries(TM).map(([v,i])=>`<option value="${v}"${sf.type===v?' selected':''}>${i.label}</option>`).join('')}
+        </select>
+      </div>
+      <div class="fr"><span class="fl">开始日期</span><input type="date" value="${sf.date}" oninput="sf.date=this.value" style="flex:1;border:none;background:transparent;padding:0;" /></div>
+      <div class="fr"><span class="fl">开始时间</span><input type="time" value="${sf.st}" oninput="sf.st=this.value" style="flex:1;border:none;background:transparent;padding:0;" /></div>
+      <div class="fr"><span class="fl">结束日期</span><input type="date" value="${sf.edate}" oninput="sf.edate=this.value" style="flex:1;border:none;background:transparent;padding:0;" /></div>
+      <div class="fr" style="border:none;"><span class="fl">结束时间</span><input type="time" value="${sf.et}" oninput="sf.et=this.value" style="flex:1;border:none;background:transparent;padding:0;" /></div>
+    </div>
+    <div class="card">
+      <div class="stitle">事由（选填）</div>
+      <textarea rows="3" placeholder="为什么要摸鱼？说说理由～" oninput="sf.reason=this.value">${sf.reason}</textarea>
+    </div>
+    <div class="card">
+      <div class="stitle">审批流程预览</div>
+      ${chainH}
+    </div>
+    <div style="padding:4px 12px 24px;">
+      <button class="btn bo bw" onclick="subSched()">🚀 提 交 申 请</button>
+    </div>
+  </div>`
+}
+function sfT(v){sf.type=v;document.getElementById('pb').innerHTML=buildSF()}
+function subSched(){
+  const me=getMe(),flows=me.approvalFlows||{},chain=(flows[sf.type]||flows['default']||[])
+  const grp=ld('groups').find(g=>g._id===sf.gid)||ld('groups')[0]
+  if(!grp){toast('⚠️ 请先选择群组');return}
+  const mm={};grp.members.forEach(m=>{mm[m.openId]=m.nickName})
+  const s0=new Date(`${sf.date}T${sf.st}:00`),e0=new Date(`${sf.edate||sf.date}T${sf.et}:00`)
+  if(s0>=e0){toast('⚠️ 结束时间须晚于开始时间');return}
+  const sid='s_'+Date.now(),need=chain.length>0
+  const ss=ld('schedules')
+  ss.push({_id:sid,creatorOpenId:ME,creatorNickName:me.nickName,groupId:grp._id,type:sf.type,startTime:s0.toISOString(),endTime:e0.toISOString(),reason:sf.reason,status:need?'pending':'approved'})
+  sv('schedules',ss)
+  if(need){
+    const rq=ld('approval_requests')
+    rq.push({_id:'r_'+Date.now(),applicantOpenId:ME,applicantNickName:me.nickName,groupId:grp._id,scheduleId:sid,
+      scheduleData:{type:sf.type,startTime:s0.toISOString(),endTime:e0.toISOString(),reason:sf.reason},
+      currentLevel:1,status:'pending',createTime:new Date().toISOString(),
+      approversChain:chain.map(it=>({level:it.level,approverOpenId:it.approverOpenId,approverNickName:mm[it.approverOpenId]||it.approverOpenId,status:it.level===1?'pending':'waiting'}))})
+    sv('approval_requests',rq)
+    toast('📬 申请已发出，等老板看到！')
+  }else toast('✅ 日程已直接生效，开摸！')
+  calM=s0.getMonth()+1;calY=s0.getFullYear();selD=fD(s0)
+  setTimeout(()=>nav('index'),1500)
+}
+
+// ── APPROVAL LIST ────────────────────────────────────────
+let aTab='pending'
+function rAprList(){
+  const rq=ld('approval_requests')
+  const pend=rq.filter(r=>r.approversChain.some(a=>a.approverOpenId===ME&&a.status==='pending'))
+  const done=rq.filter(r=>r.approversChain.some(a=>a.approverOpenId===ME&&a.status==='done'))
+  const mine=rq.filter(r=>r.applicantOpenId===ME)
+  const cur={pending:pend,done,mine}[aTab]||[]
+  const rr=ld('approval_read_records')
+  const tabs=`<div class="tabs">
+    <div class="tab${aTab==='pending'?' act':''}" onclick="aSw('pending')">待处理${pend.length?` <span style="background:var(--orange);color:#fff;border-radius:10px;padding:1px 6px;font-size:11px;">${pend.length}</span>`:''}</div>
+    <div class="tab${aTab==='done'?' act':''}"    onclick="aSw('done')">已处理</div>
+    <div class="tab${aTab==='mine'?' act':''}"    onclick="aSw('mine')">我发起的</div>
+  </div>`
+  if(!cur.length)return tabs+`<div class="empty"><div class="empty-ico">${aTab==='pending'?'🐟':'📋'}</div><div class="empty-txt">${aTab==='pending'?'没有待办，尽情摸鱼 🎣':'暂无记录'}</div></div>`
+  const cards=cur.map(r=>{
+    const ti=TM[r.scheduleData?.type]||TM.other
+    const dots=r.approversChain.map(a=>`<div class="cdot" style="background:${a.status==='done'?'var(--green)':a.status==='pending'?'var(--blue)':'#e8e8e8'};color:${a.status==='wait'?'#999':'#fff'};">${a.level}</div>`).join('')
+    const myR=aTab==='done'?rr.find(rc=>rc.requestId===r._id&&rc.approverOpenId===ME):null
+    return `<div class="acard" onclick="nav('approval-detail',{id:'${r._id}'})">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:7px;"><span style="font-size:15px;font-weight:700;">${r.applicantNickName}</span><span class="tag ${ti.tag}">${ti.label}</span></div>
+        <span class="tag ${r.status==='approved'?'ta':'tp'}">${r.status==='approved'?'✓ 已生效':'⏳ 待审批'}</span>
+      </div>
+      <div style="font-size:13px;color:#888;margin-bottom:8px;font-weight:600;">📅 ${fD(new Date(r.scheduleData.startTime))}${r.scheduleData.reason?` · ${r.scheduleData.reason}`:''}</div>
+      ${myR?`<div style="background:var(--lblue);border:1.5px solid var(--blue);border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;color:var(--blue);margin-bottom:8px;">我留言："${myR.message||'已知晓'}"</div>`:''}
+      <div style="display:flex;align-items:center;gap:5px;">${dots}<span style="font-size:12px;color:#bbb;margin-left:6px;">${relT(r.createTime)}</span></div>
+      ${aTab==='pending'?`<div style="margin-top:8px;font-size:13px;color:var(--blue);font-weight:700;">点击去确认 →</div>`:''}
+    </div>`
+  }).join('')
+  return tabs+cards
+}
+function aSw(t){aTab=t;render('approval-list')}
+
+// ── APPROVAL DETAIL ──────────────────────────────────────
+function rAprDetail(p){
+  const rq=ld('approval_requests'),r=rq.find(q=>q._id===p.id)
+  if(!r)return`<div class="empty"><div class="empty-ico">🤔</div><div class="empty-txt">找不到该记录</div></div>`
+  const ti=TM[r.scheduleData?.type]||TM.other
+  const recs=ld('approval_read_records').filter(rc=>rc.requestId===r._id)
+  const myE=r.approversChain.find(a=>a.approverOpenId===ME)
+  const isMy=myE&&myE.status==='pending'
+  const didR=myE&&myE.status==='done'
+  const tl=r.approversChain.map((a,i)=>{
+    const last=i===r.approversChain.length-1
+    const bg=a.status==='done'?'var(--green)':a.status==='pending'?'var(--blue)':'#e8e8e8'
+    const fc=a.status==='wait'?'#999':'#fff'
+    const rec=recs.find(rc=>rc.level===a.level)
+    return `<div class="tli">
+      <div style="display:flex;flex-direction:column;align-items:center;margin-right:10px;flex-shrink:0;">
+        <div class="tld" style="background:${bg};color:${fc};">${a.status==='done'?'✓':a.status==='pending'?'👀':a.level}</div>
+        ${!last?`<div class="tlline" style="margin-left:0;"></div>`:''}
+      </div>
+      <div style="flex:1;padding-bottom:${last?'0':'14px'};">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+          <span style="font-size:12px;color:#aaa;font-weight:700;">第${a.level}级</span>
+          <span style="font-size:15px;font-weight:700;">${a.approverNickName}</span>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:${a.status==='done'?'var(--green)':a.status==='pending'?'var(--blue)':'#ccc'};">
+          ${a.status==='done'?'✓ 已知晓':a.status==='pending'?'⌛ 等待确认中...':'💤 待激活'}
+        </div>
+        ${rec?`<div style="margin-top:5px;background:var(--lblue);border:1.5px solid var(--blue);border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;color:var(--blue);">"${rec.message}" · ${relT(rec.readTime)}</div>`:''}
+      </div>
+    </div>`
+  }).join('')
+  const action=isMy
+    ?`<div class="card" style="border-color:var(--orange);box-shadow:3px 3px 0 var(--orange);">
+        <div class="stitle">确认已知晓 👀</div>
+        <textarea id="rmsg" rows="2" placeholder='可选填留言，如"明白了，继续摸"' style="margin-bottom:12px;border-color:var(--orange);"></textarea>
+        <button class="btn bg2 bw" onclick="doRead('${r._id}')">✓  知 道 了 ！</button>
+      </div>`
+    :didR
+    ?`<div class="card" style="text-align:center;padding:24px;border-color:var(--green);box-shadow:3px 3px 0 var(--green);">
+        <div style="font-size:40px;margin-bottom:8px;">✅</div>
+        <div style="font-size:16px;font-weight:700;color:var(--green);">您已确认，可以继续摸了</div>
+      </div>`
+    :''
+  return `<div>
+    <div class="card" style="border-left:5px solid ${ti.color};">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
+        <div><span style="font-size:18px;font-weight:700;">${r.applicantNickName}</span><span style="font-size:13px;color:#aaa;margin-left:6px;">的申请</span></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          <span class="tag ${ti.tag}">${ti.label}</span>
+          <span class="tag ${r.status==='approved'?'ta':'tp'}">${r.status==='approved'?'✓ 已生效':'⏳ 待审批'}</span>
+        </div>
+      </div>
+      <div style="font-size:14px;font-weight:600;color:#555;margin-bottom:6px;">⏰ ${fDT(new Date(r.scheduleData.startTime))} → ${fDT(new Date(r.scheduleData.endTime))}</div>
+      ${r.scheduleData.reason?`<div style="font-size:14px;font-weight:600;color:#555;">📝 ${r.scheduleData.reason}</div>`:''}
+    </div>
+    <div class="card"><div class="stitle">审批进度</div>${tl}</div>
+    ${action}
+  </div>`
+}
+function doRead(rid){
+  const msg=(document.getElementById('rmsg')?.value?.trim())||'已知晓'
+  const rq=ld('approval_requests'),ri=rq.findIndex(r=>r._id===rid)
+  if(ri===-1)return
+  const req=rq[ri]
+  const rr=ld('approval_read_records')
+  rr.push({_id:'rc_'+Date.now(),requestId:rid,level:req.currentLevel,approverOpenId:ME,approverNickName:getMe().nickName,readTime:new Date().toISOString(),message:msg})
+  sv('approval_read_records',rr)
+  req.approversChain=req.approversChain.map(a=>a.approverOpenId===ME&&a.level===req.currentLevel?{...a,status:'done'}:a)
+  const nl=req.currentLevel+1,hasN=req.approversChain.some(a=>a.level===nl)
+  if(hasN){req.currentLevel=nl;req.approversChain=req.approversChain.map(a=>a.level===nl?{...a,status:'pending'}:a);toast('👍 已确认！等下一级审批')}
+  else{
+    req.status='approved'
+    const ss=ld('schedules'),si=ss.findIndex(s=>s._id===req.scheduleId)
+    if(si!==-1){ss[si].status='approved';sv('schedules',ss)}
+    toast('🎉 全部通过！日程已生效，开摸！')
+  }
+  rq[ri]=req;sv('approval_requests',rq)
+  setTimeout(()=>render('approval-detail',{id:rid}),1500)
+}
+
+// ── VISIBILITY ────────────────────────────────────────────
+let visEx=''
+function rVisibility(){
+  const me=getMe(),groups=ld('groups').filter(g=>me.groups.includes(g._id))
+  if(!visEx&&groups.length)visEx=groups[0]._id
+  const vc=ld('user_group_visibility').filter(v=>v.userOpenId===ME)
+  const vm={};vc.forEach(v=>{vm[v.groupId+'_'+v.targetOpenId]=v.visibleScope})
+  const sects=groups.map(g=>{
+    const others=g.members.filter(m=>m.openId!==ME)
+    const exp=visEx===g._id
+    const rows=exp?others.map(m=>{
+      const sc=vm[g._id+'_'+m.openId]||'all'
+      return `<div class="mrow"><div class="mav">${m.nickName[0]}</div><span class="mnm">${m.nickName}</span>
+        <select class="sscope" style="width:auto!important;" onchange="vSet('${g._id}','${m.openId}',this.value)">
+          ${Object.entries(SM).map(([v,l])=>`<option value="${v}"${sc===v?' selected':''}>${l}</option>`).join('')}
+        </select></div>`
+    }).join('')+(others.length===0?`<div style="padding:14px;text-align:center;color:#bbb;font-size:14px;font-weight:600;">暂无其他成员 🏝</div>`:'')
+    : ''
+    return `<div class="grpsec">
+      <div class="grphd" onclick="vTog('${g._id}')">
+        <span style="font-size:15px;font-weight:700;color:var(--dark);">${g.groupName}</span>
+        <span style="font-size:18px;color:var(--orange);">${exp?'▲':'▼'}</span>
+      </div>${rows}
+    </div>`
+  }).join('')
+  return `<div>
+    <div style="font-size:22px;font-weight:700;color:var(--dark);padding:14px 12px 4px;">🔒 隐私设置</div>
+    <div style="font-size:13px;color:#999;padding:0 12px 12px;font-weight:600;">控制各群组成员能看到你的哪些日程</div>
+    ${sects}
+    ${groups.length===0?`<div class="empty"><div class="empty-ico">👥</div><div class="empty-txt">还没加入群组～</div></div>`:''}
+    ${groups.length?`<div style="padding:4px 12px 14px;"><button class="btn bo bw" onclick="vSave()">💾 保 存 设 置</button></div>`:''}
+    <div class="card" onclick="nav('approval-flow')" style="cursor:pointer;display:flex;align-items:center;border-color:var(--blue);">
+      <div style="flex:1;"><div style="font-size:15px;font-weight:700;color:var(--dark);">🔗 审批流程配置</div><div style="font-size:13px;color:#aaa;margin-top:2px;">谁来给你的申请盖章？</div></div>
+      <span style="font-size:24px;color:var(--orange);">›</span>
+    </div>
+  </div>`
+}
+function vTog(id){visEx=visEx===id?'':id;render('visibility')}
+function vSet(gid,tid,sc){const c=ld('user_group_visibility'),i=c.findIndex(v=>v.userOpenId===ME&&v.groupId===gid&&v.targetOpenId===tid);if(i!==-1)c[i].visibleScope=sc;else c.push({_id:'v_'+Date.now(),userOpenId:ME,groupId:gid,targetOpenId:tid,visibleScope:sc});sv('user_group_visibility',c)}
+function vSave(){toast('💾 设置已保存！')}
+
+// ── APPROVAL FLOW ─────────────────────────────────────────
+let flT='default'
+const FL=[{key:'default',label:'默认流程 (兜底)'},{key:'leave',label:'请假 🏖'},{key:'fish',label:'摸鱼 🐟'},{key:'out',label:'外出 🚗'},{key:'other',label:'其他 📌'}]
+function rAprFlow(){
+  const me=getMe(),flows=me.approvalFlows||{}
+  const allM=ld('groups').filter(g=>me.groups.includes(g._id)).flatMap(g=>g.members).filter(m=>m.openId!==ME)
+  const mm={};allM.forEach(m=>{mm[m.openId]=m.nickName})
+  const chain=(flows[flT]||[]).map(it=>({...it,name:mm[it.approverOpenId]||it.approverOpenId}))
+  const chainH=chain.length===0
+    ?`<div style="background:#c8ffd5;border:2px dashed var(--dark);border-radius:8px;padding:18px;text-align:center;"><div style="font-size:32px;">⚡</div><div style="font-size:14px;font-weight:700;color:#006622;margin-top:6px;">无需审批，直接生效！</div></div>`
+    :chain.map((it,i)=>`<div class="lcard">
+      <div class="lbadge">第${it.level}级</div>
+      <div style="flex:1;"><div style="font-size:15px;font-weight:700;">${it.name}</div><div style="font-size:12px;color:#888;margin-top:2px;">知道了 → 通过</div></div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn bsm" style="background:var(--lblue);color:var(--blue);" onclick="fEdit(${i})">换人</button>
+        <button class="btn bsm" style="background:#ffd5d5;color:var(--red);" onclick="fDel(${i})">删除</button>
+      </div></div>`).join('')
+  const ov=FL.map(ft=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1.5px dashed #e0d8c8;">
+    <span style="font-size:14px;font-weight:700;">${ft.label}</span>
+    <span style="font-size:13px;font-weight:700;color:${(flows[ft.key]||[]).length>0?'var(--green)':'#bbb'};">${(flows[ft.key]||[]).length>0?`${(flows[ft.key]||[]).length}级审批`:'直接生效'}</span>
+  </div>`).join('')
+  return `<div>
+    <div style="font-size:22px;font-weight:700;color:var(--dark);padding:14px 12px 4px;">🔗 审批流程配置</div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <span style="font-size:14px;font-weight:700;white-space:nowrap;">日程类型：</span>
+        <select onchange="fChT(this.value)" style="flex:1;border-color:var(--blue);padding:7px 10px;font-size:13px;cursor:pointer;">
+          ${FL.map(ft=>`<option value="${ft.key}"${flT===ft.key?' selected':''}>${ft.label}</option>`).join('')}
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div class="stitle" style="margin:0;">审批层级</div>
+        ${chain.length<2?`<button class="btn bp bsm" onclick="fAdd()">+ 添加层级</button>`:`<span style="font-size:12px;color:#bbb;font-weight:600;">最多2级</span>`}
+      </div>
+      ${chainH}
+    </div>
+    <div style="padding:0 12px 14px;"><button class="btn bo bw" onclick="fSave()">💾 保 存 此 流 程</button></div>
+    <div class="card"><div class="stitle">所有类型总览</div>${ov}</div>
+  </div>`
+}
+function fChT(v){flT=v;render('approval-flow')}
+function _fPick(cb){
+  const me=getMe()
+  const ms=ld('groups').filter(g=>me.groups.includes(g._id)).flatMap(g=>g.members).filter(m=>m.openId!==ME)
+  const seen={};const uniq=ms.filter(m=>{if(seen[m.openId])return false;seen[m.openId]=1;return true})
+  showPicker(uniq,cb)
+}
+function fAdd(){_fPick(m=>{const me=getMe(),flows={...me.approvalFlows},c=[...(flows[flT]||[])];c.push({level:c.length+1,approverOpenId:m.openId});flows[flT]=c;sFlows(flows);render('approval-flow')})}
+function fEdit(i){_fPick(m=>{const me=getMe(),flows={...me.approvalFlows},c=[...(flows[flT]||[])];c[i]={...c[i],approverOpenId:m.openId};flows[flT]=c;sFlows(flows);render('approval-flow')})}
+function fDel(i){const me=getMe(),flows={...me.approvalFlows};flows[flT]=(flows[flT]||[]).filter((_,j)=>j!==i).map((it,j)=>({...it,level:j+1}));sFlows(flows);render('approval-flow')}
+function fSave(){toast('✅ 审批流程已保存！')}
+function sFlows(flows){const u=ld('users'),i=u.findIndex(u=>u.openId===ME);if(i!==-1){u[i].approvalFlows=flows;sv('users',u)}}
+
+function showPicker(members,cb){
+  document.getElementById('phone').insertAdjacentHTML('beforeend',`
+    <div class="ov" id="mpov" onclick="if(event.target===this)closePicker()">
+      <div class="opanel">
+        <div class="ohead">🙋 选择审批人</div>
+        <div class="olist">${members.length===0
+          ?`<div style="padding:36px;text-align:center;color:#bbb;font-size:14px;font-weight:600;">暂无可选成员 🏝</div>`
+          :members.map((m,i)=>`<div class="oitem" onclick="doPick(${i})">
+              <div class="mav">${m.nickName[0]}</div>
+              <span style="flex:1;font-size:15px;font-weight:700;">${m.nickName}</span>
+              <span style="font-size:20px;color:var(--orange);">›</span>
+            </div>`).join('')}
+        </div>
+        <div style="padding:10px 14px 20px;"><button class="btn bs bw" style="border-radius:8px;" onclick="closePicker()">取消</button></div>
+      </div>
+    </div>`)
+  window._pm=members;window._pc=cb
+}
+function doPick(i){const m=window._pm[i];closePicker();if(m&&window._pc)window._pc(m)}
+function closePicker(){document.getElementById('mpov')?.remove()}
+
+// ── GROUP MANAGE ──────────────────────────────────────────
+let gTab='my',selG=''
+function rGroupMgr(){
+  const me=getMe(),groups=ld('groups').filter(g=>me.groups.includes(g._id))
+  if(!selG&&groups.length)selG=groups[0]._id
+  const tabs=`<div class="tabs">
+    <div class="tab${gTab==='my'?' act':''}"     onclick="gSw('my')">我的群组</div>
+    <div class="tab${gTab==='create'?' act':''}" onclick="gSw('create')">创建群组</div>
+    <div class="tab${gTab==='join'?' act':''}"   onclick="gSw('join')">加入群组</div>
+  </div>`
+  let body=''
+  if(gTab==='my'){
+    const chips=groups.map(g=>`<div class="gtab${g._id===selG?' act':''}" onclick="gSel('${g._id}')">${g.groupName}</div>`).join('')
+      +`<div class="gtab" onclick="gSw('create')" style="color:var(--orange);border-color:var(--orange);">+ 新建</div>`
+    const sg=groups.find(g=>g._id===selG)
+    body=`<div class="gtabs">${chips}</div>`
+    if(sg){
+      body+=`<div class="card" style="border-color:var(--blue);">
+        <div style="font-size:18px;font-weight:700;color:var(--dark);margin-bottom:4px;">${sg.groupName}</div>
+        ${sg.description?`<div style="font-size:13px;color:#aaa;margin-bottom:12px;font-weight:600;">${sg.description}</div>`:''}
+        <div style="display:flex;align-items:center;justify-content:space-between;background:var(--lblue);border:2px solid var(--blue);border-radius:8px;padding:12px 14px;cursor:pointer;box-shadow:2px 2px 0 var(--blue);" onclick="gCopy('${sg.groupCode}')">
+          <div><div style="font-size:12px;color:var(--blue);font-weight:700;">📋 邀请码（点击复制）</div><div style="font-size:11px;color:#aaa;margin-top:2px;">分享给小伙伴一起摸鱼</div></div>
+          <span class="invcode">${sg.groupCode}</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stitle">成员列表（${sg.members.length}人）</div>
+        ${sg.members.map(m=>`<div style="display:flex;align-items:center;padding:9px 0;border-bottom:1.5px dashed #e8e0d0;">
+          <div class="mav">${m.nickName[0]}</div>
+          <div style="flex:1;font-size:14px;font-weight:700;">${m.nickName}
+            ${m.openId===ME?`<span style="font-size:11px;color:var(--green);background:#c8ffd5;padding:2px 7px;border-radius:8px;margin-left:6px;border:1.5px solid var(--dark);">我</span>`:''}
+          </div>
+          ${m.role==='admin'?`<span style="font-size:11px;color:var(--blue);background:var(--lblue);padding:2px 8px;border-radius:8px;border:1.5px solid var(--dark);">管理员</span>`:''}
+        </div>`).join('')}
+      </div>`
+    }
+    if(!groups.length)body+=`<div class="empty"><div class="empty-ico">🏝</div><div class="empty-txt">还没有群组～</div></div>`
+  }else if(gTab==='create'){
+    body=`<div class="card" style="margin-top:12px;">
+      <div class="stitle">创建新群组</div>
+      <div style="margin-bottom:12px;"><label style="font-size:14px;font-weight:700;color:#666;display:block;margin-bottom:6px;">群组名称 <span style="color:var(--red);">*</span></label>
+        <input id="cname" type="text" placeholder="如：摸鱼研发团队 🐟" maxlength="20" /></div>
+      <div style="margin-bottom:20px;"><label style="font-size:14px;font-weight:700;color:#666;display:block;margin-bottom:6px;">群组描述（选填）</label>
+        <textarea id="cdesc" rows="3" placeholder="描述一下这个群组的用途..."></textarea></div>
+      <button class="btn bp bw" onclick="gCreate()">🚀 创 建 群 组</button>
+    </div>`
+  }else{
+    body=`<div class="card" style="margin-top:12px;">
+      <div class="stitle">通过邀请码加入</div>
+      <div class="ibar">💡 向群主索取6位邀请码，可以试试 <b>MYY666</b></div>
+      <input id="jcode" type="text" placeholder="输入6位邀请码" maxlength="6" style="text-align:center;font-size:24px;font-weight:700;letter-spacing:6px;margin-bottom:20px;" oninput="this.value=this.value.toUpperCase()" />
+      <button class="btn bo bw" onclick="gJoin()">🎣 加 入 群 组</button>
+    </div>`
+  }
+  return tabs+body
+}
+function gSw(t){gTab=t;render('group-manage')}
+function gSel(id){selG=id;render('group-manage')}
+function gCopy(code){navigator.clipboard?.writeText(code).catch(()=>{});toast(`📋 邀请码 ${code} 已复制！`)}
+function gCreate(){
+  const name=document.getElementById('cname')?.value?.trim()
+  if(!name){toast('⚠️ 请输入群组名称');return}
+  const me=getMe(),groups=ld('groups')
+  let code=genCode();while(groups.some(g=>g.groupCode===code))code=genCode()
+  const gid='g_'+Date.now()
+  groups.push({_id:gid,groupName:name,description:document.getElementById('cdesc')?.value||'',groupCode:code,creatorOpenId:ME,members:[{openId:ME,nickName:me.nickName,role:'admin'}]})
+  sv('groups',groups)
+  const u=ld('users'),i=u.findIndex(u=>u.openId===ME)
+  if(i!==-1&&!u[i].groups.includes(gid)){u[i].groups.push(gid);sv('users',u)}
+  toast(`🎉 "${name}" 已创建！邀请码：${code}`);selG=gid;gTab='my';render('group-manage')
+}
+function gJoin(){
+  const code=document.getElementById('jcode')?.value?.trim().toUpperCase()
+  if(!code||code.length!==6){toast('⚠️ 请输入正确的6位邀请码');return}
+  const groups=ld('groups'),grp=groups.find(g=>g.groupCode===code)
+  if(!grp){toast('❌ 群组不存在，检查邀请码');return}
+  const me=getMe()
+  if(grp.members.some(m=>m.openId===ME)){toast('😅 您已在该群组中了');return}
+  grp.members.push({openId:ME,nickName:me.nickName,role:'member'});sv('groups',groups)
+  const u=ld('users'),i=u.findIndex(u=>u.openId===ME)
+  if(i!==-1&&!u[i].groups.includes(grp._id)){u[i].groups.push(grp._id);sv('users',u)}
+  toast(`🎉 成功加入"${grp.groupName}"！开始摸鱼！`);selG=grp._id;gTab='my';render('group-manage')
+}
+
+// ── CLOCK ────────────────────────────────────────────────
+function tickClock(){const n=new Date();document.getElementById('clk').textContent=`${p2(n.getHours())}:${p2(n.getMinutes())}`}
+setInterval(tickClock,15000);tickClock()
+
+// ── BOOT ─────────────────────────────────────────────────
+seed();nav('index',{},false)
+</script>
+</body>
+</html>

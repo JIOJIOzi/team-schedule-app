@@ -1,0 +1,104 @@
+<!-- pages/setting/approval-flow.wxml -->
+<view class="container">
+  <view class="page-header">审批流程配置</view>
+  <view class="sub-header">为不同类型的日程申请设置审批人（最多2级）</view>
+
+  <!-- 流程类型选择 -->
+  <view class="card">
+    <view class="form-row">
+      <text class="form-label">日程类型</text>
+      <picker
+        range="{{flowTypes}}"
+        range-key="label"
+        value="{{selectedFlowTypeIndex}}"
+        bindchange="onFlowTypeChange"
+      >
+        <view class="picker-val">
+          <text>{{flowTypes[selectedFlowTypeIndex].label}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 当前流程配置 -->
+  <view class="card chain-card">
+    <view class="chain-header">
+      <text class="section-title">审批层级</text>
+      <view class="add-btn" bindtap="addLevel" wx:if="{{currentChain.length < 2}}">
+        <text>+ 添加层级</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{currentChain.length === 0}}" class="no-chain">
+      <text class="no-chain-icon">⚡</text>
+      <text class="no-chain-text">当前无需审批，提交后直接生效</text>
+      <text class="no-chain-sub">点击"添加层级"设置审批人</text>
+    </view>
+
+    <!-- 审批层级卡片 -->
+    <view wx:for="{{currentChain}}" wx:key="level" class="level-card">
+      <view class="level-badge">第 {{item.level}} 级</view>
+      <view class="level-content">
+        <view class="level-name">{{item.approverNickName || item.approverOpenId}}</view>
+        <view class="level-action">确认后 → 知道了</view>
+      </view>
+      <view class="level-ops">
+        <view class="op-btn edit-btn" bindtap="editLevel" data-index="{{index}}">换人</view>
+        <view class="op-btn del-btn" bindtap="removeLevel" data-index="{{index}}">删除</view>
+      </view>
+    </view>
+
+    <!-- 流程说明 -->
+    <view class="flow-note" wx:if="{{currentChain.length > 0}}">
+      <text>流程：申请人 → </text>
+      <text wx:for="{{currentChain}}" wx:for-item="step" wx:key="level">
+        {{step.approverNickName}}（第{{step.level}}级）{{index < currentChain.length - 1 ? ' → ' : ' → 日程生效'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 保存 -->
+  <view class="save-wrap">
+    <button class="btn btn-primary save-btn" disabled="{{saving}}" bindtap="saveFlow">
+      {{saving ? '保存中...' : '保存此流程'}}
+    </button>
+  </view>
+
+  <!-- 各类型配置总览 -->
+  <view class="card">
+    <view class="section-title">所有类型配置</view>
+    <view wx:for="{{flowTypes}}" wx:key="key" class="overview-row">
+      <text class="overview-type">{{item.label}}</text>
+      <text class="overview-val" wx:if="{{approvalFlows[item.key] && approvalFlows[item.key].length > 0}}">
+        {{approvalFlows[item.key].length}} 级审批
+      </text>
+      <text class="overview-val no-flow" wx:else>直接生效</text>
+    </view>
+  </view>
+
+</view>
+
+<!-- 选人弹窗 -->
+<view wx:if="{{showMemberPicker}}" class="modal-mask" bindtap="cancelMemberPicker">
+  <view class="picker-modal" catchtap="">
+    <view class="picker-modal-header">选择审批人</view>
+    <scroll-view scroll-y class="picker-modal-list">
+      <view
+        wx:for="{{allMembers}}" wx:key="openId"
+        class="picker-member-item"
+        bindtap="onMemberSelect"
+        data-value="{{index}}"
+      >
+        <image class="picker-avatar" src="{{item.avatarUrl || '/assets/default-avatar.png'}}" mode="aspectFill"/>
+        <text class="picker-name">{{item.nickName}}</text>
+        <text class="picker-select-icon">›</text>
+      </view>
+      <view wx:if="{{allMembers.length === 0}}" class="empty-state" style="padding:60rpx">
+        <text>暂无可选成员，请先加入群组</text>
+      </view>
+    </scroll-view>
+    <view class="picker-modal-cancel" bindtap="cancelMemberPicker">取消</view>
+  </view>
+</view>

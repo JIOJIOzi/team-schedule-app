@@ -1,0 +1,202 @@
+/* pages/setting/approval-flow.wxss — 手绘草稿风 */
+page { background: #fffef7; }
+.container { padding-bottom: 60rpx; }
+
+.sub-header { font-size: 26rpx; color: #999; font-weight: 600; padding: 0 24rpx 24rpx; }
+
+.form-row { display: flex; align-items: center; }
+.form-label { width: 160rpx; font-size: 28rpx; font-weight: 700; color: #555; flex-shrink: 0; }
+.picker-val {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+.picker-arrow { color: #FF6000; font-size: 32rpx; font-weight: 700; }
+
+/* ── 链配置卡片 ── */
+.chain-card { min-height: 160rpx; }
+.chain-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.section-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+.section-title::before {
+  content: '';
+  display: block;
+  width: 8rpx;
+  height: 28rpx;
+  background: #FF6000;
+  border-radius: 4rpx;
+  flex-shrink: 0;
+}
+.add-btn {
+  background: #FF6000;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 700;
+  padding: 8rpx 22rpx;
+  border: 3rpx solid #cc4d00;
+  border-radius: 8rpx 4rpx 8rpx 4rpx;
+  box-shadow: 3rpx 3rpx 0 #cc4d00;
+}
+.add-btn::after { border: none; }
+
+/* ── 空审批流 ── */
+.no-chain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 0;
+  gap: 12rpx;
+}
+.no-chain-icon { font-size: 56rpx; }
+.no-chain-text { font-size: 28rpx; color: #00b86b; font-weight: 700; }
+.no-chain-sub { font-size: 24rpx; color: #bbb; }
+
+/* ── 层级卡片 ── */
+.level-card {
+  display: flex;
+  align-items: center;
+  background: #fffef7;
+  border: 4rpx solid #0055ff;
+  border-radius: 12rpx 6rpx 10rpx 8rpx;
+  box-shadow: 4rpx 4rpx 0 #0033bb;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+.level-badge {
+  background: #0055ff;
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 700;
+  padding: 6rpx 16rpx;
+  border-radius: 6rpx 3rpx 6rpx 3rpx;
+  border: 2rpx solid #0033bb;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.level-content { flex: 1; }
+.level-name { font-size: 30rpx; font-weight: 700; color: #1a1a2e; }
+.level-action { font-size: 24rpx; color: #999; margin-top: 4rpx; }
+.level-ops { display: flex; gap: 12rpx; }
+.op-btn {
+  font-size: 22rpx;
+  font-weight: 700;
+  padding: 6rpx 18rpx;
+  border: 3rpx solid #1a1a2e;
+  border-radius: 6rpx 3rpx 6rpx 3rpx;
+}
+.op-btn::after { border: none; }
+.edit-btn { background: #dde8ff; color: #0055ff; border-color: #0033bb; box-shadow: 3rpx 3rpx 0 #0033bb; }
+.del-btn  { background: #ffd5d5; color: #cc0000; border-color: #cc0000; box-shadow: 3rpx 3rpx 0 #cc0000; }
+
+.flow-note {
+  font-size: 24rpx;
+  color: #888;
+  margin-top: 16rpx;
+  padding: 16rpx 20rpx;
+  background: #fffef7;
+  border: 3rpx dashed #ccc;
+  border-radius: 8rpx;
+}
+
+/* ── 保存按钮 ── */
+.save-wrap { padding: 8rpx 24rpx 24rpx; }
+.save-btn {
+  width: 100%;
+  border: 5rpx solid #007a47;
+  border-radius: 12rpx 8rpx 12rpx 8rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  background: #00b86b;
+  color: #fff;
+  box-shadow: 6rpx 6rpx 0 #007a47;
+}
+.save-btn::after { border: none; }
+
+/* ── 概览行 ── */
+.overview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 3rpx dashed #e0d8c8;
+}
+.overview-type { font-size: 28rpx; font-weight: 700; color: #1a1a2e; }
+.overview-val { font-size: 26rpx; color: #00b86b; font-weight: 700; }
+.overview-val.no-flow { color: #bbb; }
+
+/* ── 选人弹窗 ── */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+}
+.picker-modal {
+  width: 100%;
+  background: #fffef7;
+  border-radius: 32rpx 32rpx 0 0;
+  border: 5rpx solid #1a1a2e;
+  border-bottom: none;
+  box-shadow: 0 -6rpx 0 #1a1a2e;
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+}
+.picker-modal-header {
+  padding: 28rpx 32rpx 16rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  text-align: center;
+  border-bottom: 4rpx solid #1a1a2e;
+}
+.picker-modal-list { flex: 1; overflow-y: auto; }
+.picker-member-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  border-bottom: 3rpx dashed #e0d8c8;
+}
+.picker-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  border: 3rpx solid #1a1a2e;
+  box-shadow: 3rpx 3rpx 0 #1a1a2e;
+  margin-right: 20rpx;
+  background: #dde8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #0055ff;
+}
+.picker-name { flex: 1; font-size: 28rpx; font-weight: 700; color: #1a1a2e; }
+.picker-select-icon { font-size: 32rpx; color: #00b86b; font-weight: 700; }
+.picker-modal-cancel {
+  padding: 28rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #999;
+  border-top: 4rpx solid #1a1a2e;
+}

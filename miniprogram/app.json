@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/schedule/add",
+    "pages/approval/list",
+    "pages/approval/detail",
+    "pages/setting/visibility",
+    "pages/setting/approval-flow",
+    "pages/group/manage"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1a73e8",
+    "navigationBarTitleText": "团队日程",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f7fa"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1a73e8",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index",       "text": "日历", "iconPath": "assets/icons/calendar.png",  "selectedIconPath": "assets/icons/calendar-active.png" },
+      { "pagePath": "pages/approval/list",     "text": "审批", "iconPath": "assets/icons/approval.png",  "selectedIconPath": "assets/icons/approval-active.png" },
+      { "pagePath": "pages/group/manage",      "text": "群组", "iconPath": "assets/icons/group.png",     "selectedIconPath": "assets/icons/group-active.png" },
+      { "pagePath": "pages/setting/visibility","text": "设置", "iconPath": "assets/icons/setting.png",   "selectedIconPath": "assets/icons/setting-active.png" }
+    ]
+  },
+  "cloud": true,
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

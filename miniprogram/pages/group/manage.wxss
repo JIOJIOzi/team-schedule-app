@@ -1,0 +1,329 @@
+/* pages/group/manage.wxss — 手绘草稿风 */
+page { background: #fffef7; }
+.container { padding-bottom: 300rpx; }
+
+/* ── 顶部装饰条纹 ── */
+.stripe {
+  height: 8rpx;
+  background: repeating-linear-gradient(
+    90deg,
+    #0055ff 0, #0055ff 28rpx,
+    #FF6000 28rpx, #FF6000 56rpx
+  );
+  flex-shrink: 0;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  background: #fff;
+  border-bottom: 5rpx solid #1a1a2e;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #aaa;
+  position: relative;
+}
+.tab.act { color: #FF6000; }
+.tab.act::after {
+  content: '';
+  position: absolute;
+  bottom: -5rpx;
+  left: 15%;
+  width: 70%;
+  height: 6rpx;
+  background: #FF6000;
+  border-radius: 4rpx;
+}
+
+/* ── 群组 CHIPS ── */
+.gtabs {
+  display: flex;
+  gap: 16rpx;
+  padding: 20rpx 24rpx;
+  background: #fff;
+  border-bottom: 5rpx solid #1a1a2e;
+  white-space: nowrap;
+}
+.gtab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44rpx;
+  padding: 0 18rpx;
+  border: 3rpx solid #1a1a2e;
+  border-radius: 22rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 1;
+  color: #666;
+  background: #fffef7;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 2rpx 2rpx 0 #1a1a2e;
+}
+.gtab.act {
+  background: #0055ff;
+  color: #fff;
+  border-color: #0055ff;
+  box-shadow: 4rpx 4rpx 0 #0033bb;
+}
+.add-gtab {
+  color: #FF6000;
+  border-color: #FF6000;
+  box-shadow: 4rpx 4rpx 0 #cc4d00;
+}
+
+/* ── 草稿风卡片 ── */
+.sketch-card {
+  background: #fff;
+  border: 5rpx solid #1a1a2e;
+  border-radius: 16rpx 8rpx 14rpx 10rpx;
+  box-shadow: 6rpx 6rpx 0 #1a1a2e;
+  margin: 20rpx 24rpx;
+  padding: 28rpx;
+}
+.blue-border { border-color: #0055ff; box-shadow: 6rpx 6rpx 0 #0033bb; }
+
+/* ── 群组详情 ── */
+.grp-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.grp-desc {
+  font-size: 26rpx;
+  color: #aaa;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+/* ── 邀请码区块 ── */
+.invite-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #dde8ff;
+  border: 4rpx solid #0055ff;
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  box-shadow: 4rpx 4rpx 0 #0033bb;
+}
+.invite-label-wrap { flex: 1; margin-right: 20rpx; }
+.invite-label-txt {
+  font-size: 24rpx;
+  color: #0055ff;
+  font-weight: 700;
+}
+.invite-hint-txt {
+  font-size: 22rpx;
+  color: #aaa;
+  margin-top: 4rpx;
+}
+.inv-code {
+  font-size: 52rpx;
+  font-weight: 900;
+  letter-spacing: 8rpx;
+  color: #0055ff;
+  flex-shrink: 0;
+}
+
+/* ── 小节标题（左侧橙色竖条） ── */
+.stitle {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.stitle::before {
+  content: '';
+  display: block;
+  width: 8rpx;
+  height: 32rpx;
+  background: #FF6000;
+  border-radius: 4rpx;
+  flex-shrink: 0;
+}
+
+/* ── 成员行 ── */
+.mrow {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-top: 3rpx dashed #e0d8c8;
+}
+.mav {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  border: 4rpx solid #1a1a2e;
+  background: #dde8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #0055ff;
+  box-shadow: 4rpx 4rpx 0 #1a1a2e;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.mnm {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+.member-badge {
+  font-size: 22rpx;
+  font-weight: 700;
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+  border: 3rpx solid #1a1a2e;
+  margin-left: 8rpx;
+}
+.self-badge  { background: #c8ffd5; color: #006622; }
+.admin-badge { background: #dde8ff; color: #0055ff; }
+
+/* ── 空状态 ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96rpx 40rpx;
+}
+.empty-ico { font-size: 104rpx; margin-bottom: 20rpx; }
+.empty-txt { font-size: 32rpx; font-weight: 700; color: #bbb; }
+
+/* ── 加载中 ── */
+.loading-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx;
+  color: #bbb;
+  font-size: 26rpx;
+}
+
+/* ── 表单 ── */
+.form-blk { margin-bottom: 28rpx; }
+.form-lbl {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #666;
+  display: block;
+  margin-bottom: 14rpx;
+}
+.req { color: #ff2244; }
+
+.sketch-input {
+  display: block;
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0 20rpx;
+  border: 4rpx solid #1a1a2e;
+  border-radius: 8rpx 4rpx 8rpx 4rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+  background: #fffef7;
+  box-sizing: border-box;
+}
+.sketch-textarea {
+  height: auto;
+  min-height: 160rpx;
+  line-height: 1.6;
+  padding: 20rpx;
+}
+
+/* ── 信息提示条 ── */
+.info-bar {
+  background: #dde8ff;
+  border: 4rpx solid #0055ff;
+  border-radius: 12rpx;
+  padding: 18rpx 24rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #0033bb;
+  margin-bottom: 24rpx;
+}
+
+/* 验证码大输入框 */
+.code-input {
+  height: 100rpx;
+  line-height: 100rpx;
+  font-size: 52rpx;
+  font-weight: 900;
+  letter-spacing: 14rpx;
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+/* ── 移除成员按钮 ── */
+.remove-btn {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #cc2200;
+  border: 3rpx solid #cc2200;
+  border-radius: 6rpx 3rpx 6rpx 3rpx;
+  box-shadow: 2rpx 2rpx 0 #cc2200;
+  padding: 4rpx 14rpx;
+  margin-left: 12rpx;
+  background: #fff5f5;
+  flex-shrink: 0;
+}
+
+/* ── 解散群组 ── */
+.dissolve-wrap {
+  margin: 16rpx 0 0;
+  padding-top: 20rpx;
+  border-top: 3rpx dashed #ffbbaa;
+}
+.danger-btn { background: #fff5f5; color: #cc2200; border-color: #cc2200 !important; box-shadow: 6rpx 6rpx 0 #cc2200 !important; }
+.dissolve-btn { font-size: 28rpx; letter-spacing: 2rpx; }
+
+/* ── 草稿风按钮 ── */
+.sketch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 5rpx solid #1a1a2e;
+  border-radius: 12rpx 8rpx 12rpx 8rpx;
+  padding: 16rpx 36rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  box-shadow: 6rpx 6rpx 0 #1a1a2e;
+  line-height: 1.4;
+}
+.sketch-btn::after { border: none; }
+.blue-btn   { background: #0055ff; color: #fff; }
+.orange-btn { background: #FF6000; color: #fff; }
+.wide-btn   {
+  width: 100%;
+  margin-top: 32rpx;
+  padding: 28rpx;
+  font-size: 34rpx;
+  letter-spacing: 4rpx;
+}
+.sketch-btn[disabled] { opacity: 0.5; }
+
+/* ── 未登录卡片 ── */
+.login-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 40rpx;
+}
+.login-icon  { font-size: 100rpx; margin-bottom: 24rpx; }
+.login-title { font-size: 30rpx; color: #666; margin-bottom: 48rpx; }

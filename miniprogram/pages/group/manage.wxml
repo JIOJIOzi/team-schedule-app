@@ -1,0 +1,148 @@
+<!-- pages/group/manage.wxml -->
+<view class="container">
+
+  <!-- 顶部装饰条纹 -->
+  <view class="stripe"></view>
+
+  <!-- 未登录提示 -->
+  <view wx:if="{{needLogin}}" class="login-card">
+    <view class="login-icon">👤</view>
+    <text class="login-title">登录后使用群组功能</text>
+    <button class="sketch-btn blue-btn wide-btn" bindtap="login">微信授权登录</button>
+  </view>
+
+  <block wx:else>
+
+    <!-- Tab 导航 -->
+    <view class="tabs">
+      <view class="tab {{activeTab==='my'?'act':''}}"     bindtap="switchTab" data-tab="my">我的群组</view>
+      <view class="tab {{activeTab==='create'?'act':''}}" bindtap="switchTab" data-tab="create">创建群组</view>
+      <view class="tab {{activeTab==='join'?'act':''}}"   bindtap="switchTab" data-tab="join">加入群组</view>
+    </view>
+
+    <!-- ===== 我的群组 ===== -->
+    <view wx:if="{{activeTab === 'my'}}">
+
+      <!-- 群组 chips 选择器 -->
+      <scroll-view class="gtabs" scroll-x enable-flex>
+        <view
+          wx:for="{{myGroups}}" wx:key="_id"
+          class="gtab {{item._id === selectedGroupId ? 'act' : ''}}"
+          bindtap="selectGroup"
+          data-id="{{item._id}}"
+        >{{item.groupName}}</view>
+        <view class="gtab add-gtab" bindtap="switchTab" data-tab="create">+ 新建</view>
+      </scroll-view>
+
+      <!-- 群组详情卡片 -->
+      <view wx:if="{{selectedGroup}}" class="sketch-card blue-border">
+        <view class="grp-name">{{selectedGroup.groupName}}</view>
+        <view wx:if="{{selectedGroup.description}}" class="grp-desc">{{selectedGroup.description}}</view>
+        <view class="invite-box" bindtap="copyGroupCode">
+          <view class="invite-label-wrap">
+            <view class="invite-label-txt">📋 邀请码（点击复制）</view>
+            <view class="invite-hint-txt">分享给小伙伴一起摸鱼</view>
+          </view>
+          <text class="inv-code">{{selectedGroup.groupCode}}</text>
+        </view>
+      </view>
+
+      <!-- 成员列表 -->
+      <view wx:if="{{members.length > 0}}" class="sketch-card">
+        <view class="stitle">成员列表（{{members.length}} 人）</view>
+        <view wx:for="{{members}}" wx:key="openId" class="mrow">
+          <view class="mav">{{item.initial}}</view>
+          <text class="mnm">{{item.nickName}}</text>
+          <text wx:if="{{item.openId === userInfo.openId}}" class="member-badge self-badge">我</text>
+          <text wx:if="{{item.role === 'admin'}}" class="member-badge admin-badge">管理员</text>
+          <view
+            wx:if="{{isAdmin && item.openId !== userInfo.openId}}"
+            class="remove-btn"
+            catch:tap="removeMember"
+            data-openid="{{item.openId}}"
+          >移除</view>
+        </view>
+      </view>
+
+      <!-- 管理员操作：解散群组 -->
+      <view wx:if="{{isAdmin && selectedGroup}}" class="dissolve-wrap">
+        <button class="sketch-btn danger-btn dissolve-btn" bindtap="dissolveGroup">🗑️ 解 散 群 组</button>
+      </view>
+
+      <!-- 加载中 -->
+      <view wx:if="{{loading}}" class="loading-wrap">加载中...</view>
+
+      <!-- 空状态 -->
+      <view wx:if="{{!loading && myGroups.length === 0}}" class="empty-state">
+        <text class="empty-ico">🏝</text>
+        <text class="empty-txt">还没有群组，去创建或加入吧</text>
+        <button class="sketch-btn blue-btn" style="margin-top:32rpx;padding:18rpx 48rpx;" bindtap="switchTab" data-tab="create">👥 去创建群组</button>
+      </view>
+
+    </view>
+
+    <!-- ===== 创建群组 ===== -->
+    <view wx:elif="{{activeTab === 'create'}}">
+      <view class="sketch-card" style="margin-top:24rpx;">
+        <view class="stitle">创建新群组</view>
+
+        <view class="form-blk">
+          <view class="form-lbl">群组名称 <text class="req">*</text></view>
+          <input
+            class="sketch-input"
+            placeholder="如：摸鱼研发团队 🐟"
+            placeholder-style="color:#bbb;font-size:26rpx;"
+            maxlength="20"
+            value="{{createName}}"
+            bindinput="onCreateNameInput"
+          />
+        </view>
+
+        <view class="form-blk">
+          <view class="form-lbl">群组描述（选填）</view>
+          <textarea
+            class="sketch-input sketch-textarea"
+            placeholder="描述一下这个群组的用途..."
+            placeholder-style="color:#bbb;font-size:26rpx;"
+            maxlength="100"
+            auto-height
+            adjust-position="{{false}}"
+            value="{{createDesc}}"
+            bindinput="onCreateDescInput"
+          />
+        </view>
+
+        <button
+          class="sketch-btn blue-btn wide-btn"
+          disabled="{{creating}}"
+          bindtap="createGroup"
+        >{{creating ? '创建中...' : '🚀 创 建 群 组'}}</button>
+      </view>
+    </view>
+
+    <!-- ===== 加入群组 ===== -->
+    <view wx:elif="{{activeTab === 'join'}}">
+      <view class="sketch-card" style="margin-top:24rpx;">
+        <view class="stitle">通过邀请码加入</view>
+
+        <view class="info-bar">💡 向群主索取6位邀请码</view>
+
+        <input
+          class="sketch-input code-input"
+          placeholder="输入6位邀请码"
+          placeholder-style="color:#bbb;font-size:32rpx;letter-spacing:8rpx;"
+          maxlength="6"
+          value="{{joinCode}}"
+          bindinput="onJoinCodeInput"
+        />
+
+        <button
+          class="sketch-btn orange-btn wide-btn"
+          disabled="{{joining}}"
+          bindtap="joinGroup"
+        >{{joining ? '加入中...' : '🎣 加 入 群 组'}}</button>
+      </view>
+    </view>
+
+  </block>
+</view>

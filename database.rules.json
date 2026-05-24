@@ -1,0 +1,26 @@
+{
+  "users": {
+    "read": "auth.openid == doc.openId",
+    "write": "auth.openid == doc.openId"
+  },
+  "groups": {
+    "read": "auth.openid in doc.members[*].openId",
+    "write": "auth.openid == doc.creatorOpenId || auth.openid in doc.members[*].openId"
+  },
+  "user_group_visibility": {
+    "read": "auth.openid == doc.userOpenId",
+    "write": "auth.openid == doc.userOpenId"
+  },
+  "schedules": {
+    "read": true,
+    "write": "auth.openid == doc.creatorOpenId"
+  },
+  "approval_requests": {
+    "read": true,
+    "write": "auth.openid == doc.applicantOpenId"
+  },
+  "approval_read_records": {
+    "read": true,
+    "write": "auth.openid == doc.approverOpenId"
+  }
+}

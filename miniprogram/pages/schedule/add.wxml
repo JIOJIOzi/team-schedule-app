@@ -1,0 +1,159 @@
+<!-- pages/schedule/add.wxml -->
+<view class="container">
+  <view class="page-header">新建日程</view>
+
+  <view class="card">
+    <!-- 类型选择 -->
+    <view class="form-row">
+      <text class="form-label">类型</text>
+      <picker range="{{typeList}}" range-key="label" value="{{selectedTypeIndex}}" bindchange="onTypeChange">
+        <view class="form-value picker-val">
+          <text class="tag {{typeList[selectedTypeIndex].value === 'leave' ? 'tag-leave' : typeList[selectedTypeIndex].value === 'fish' ? 'tag-fish' : typeList[selectedTypeIndex].value === 'out' ? 'tag-out' : typeList[selectedTypeIndex].value === 'play' ? 'tag-play' : 'tag-other'}}">
+            {{typeList[selectedTypeIndex].label}}
+          </text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+    <view class="divider"></view>
+
+    <!-- 开始时间 -->
+    <view class="form-row">
+      <text class="form-label">开始日期</text>
+      <picker mode="date" value="{{startDate}}" start="{{today}}" bindchange="onStartDateChange">
+        <view class="form-value picker-val">
+          <text>{{startDate || '请选择'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+    <view class="divider"></view>
+    <view class="form-row">
+      <text class="form-label">开始时间</text>
+      <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+        <view class="form-value picker-val">
+          <text>{{startTime}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+    <view class="divider"></view>
+
+    <!-- 结束时间 -->
+    <view class="form-row">
+      <text class="form-label">结束日期</text>
+      <picker mode="date" value="{{endDate}}" start="{{startDate}}" bindchange="onEndDateChange">
+        <view class="form-value picker-val">
+          <text>{{endDate || '请选择'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+    <view class="divider"></view>
+    <view class="form-row">
+      <text class="form-label">结束时间</text>
+      <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+        <view class="form-value picker-val">
+          <text>{{endTime}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+    <view class="divider"></view>
+
+    <!-- 事由 -->
+    <view class="form-row reason-row">
+      <text class="form-label">事由</text>
+      <textarea
+        class="reason-input"
+        placeholder="请输入事由（选填）"
+        maxlength="200"
+        auto-height
+        value="{{reason}}"
+        bindinput="onReasonInput"
+      />
+    </view>
+    <view class="divider"></view>
+
+    <!-- 参与人（摸鱼 & 出去玩 均支持） -->
+    <view wx:if="{{typeList[selectedTypeIndex].value === 'fish' || typeList[selectedTypeIndex].value === 'play'}}" class="form-row participants-row">
+      <text class="form-label">参与人</text>
+      <view class="participants-wrap">
+        <view
+          wx:for="{{groupMembers}}"
+          wx:key="openId"
+          class="member-chip {{participantMap[item.openId] ? 'act' : ''}}"
+          data-openid="{{item.openId}}"
+          bindtap="toggleParticipant"
+        >{{item.nickName}}</view>
+      </view>
+    </view>
+    <view wx:if="{{typeList[selectedTypeIndex].value === 'fish' || typeList[selectedTypeIndex].value === 'play'}}" class="divider"></view>
+
+    <!-- 目的地（仅出去玩） -->
+    <view wx:if="{{typeList[selectedTypeIndex].value === 'play'}}" class="form-row">
+      <text class="form-label">目的地</text>
+      <input
+        class="form-value destination-input"
+        placeholder="要去哪里玩？"
+        placeholder-style="color:#bbb;font-size:26rpx;"
+        maxlength="50"
+        value="{{destination}}"
+        bindinput="onDestinationInput"
+      />
+    </view>
+    <view wx:if="{{typeList[selectedTypeIndex].value === 'play'}}" class="divider"></view>
+
+    <!-- 摸鱼路线图（敬请期待） -->
+    <view wx:if="{{typeList[selectedTypeIndex].value === 'fish'}}" class="coming-soon-block">
+      <view class="coming-soon-top">
+        <view class="coming-soon-left">
+          <text class="coming-soon-title">🗺️ 摸鱼路线图</text>
+          <text class="coming-soon-sub">地点选择 · 路线规划 · 领导出没概率标注</text>
+        </view>
+        <view class="coming-soon-badge">敬请期待</view>
+      </view>
+      <view class="coming-soon-map">
+        <text class="coming-soon-route">📍 ─── 🚶 ─── 🏪 ─── 🏠</text>
+        <text class="coming-soon-risk">⚠️ 领导出没概率：██░░░ 42%</text>
+      </view>
+    </view>
+    <view wx:if="{{typeList[selectedTypeIndex].value === 'fish'}}" class="divider"></view>
+
+    <!-- 提醒时间 -->
+    <view class="form-row">
+      <text class="form-label">⏰ 提醒</text>
+      <picker range="{{reminderOptions}}" value="{{reminderIndex}}" bindchange="onReminderChange">
+        <view class="form-value picker-val">
+          <text>{{reminderOptions[reminderIndex]}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 审批流程预览 -->
+  <view class="card">
+    <view class="section-title">审批流程预览</view>
+    <block wx:if="{{approvalChain.length === 0}}">
+      <view class="approval-empty">无需审批，提交后直接生效</view>
+    </block>
+    <view wx:for="{{approvalChain}}" wx:key="level" class="approval-step">
+      <view class="step-badge">第{{item.level}}级</view>
+      <view class="step-info">
+        <text class="step-name">{{item.approverNickName || item.approverOpenId}}</text>
+        <text class="step-action">→ 知道了</text>
+      </view>
+    </view>
+    <view class="approval-tip" wx:if="{{approvalChain.length > 0}}">
+      全部审批人确认后，日程自动生效
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-wrap">
+    <button class="btn btn-primary submit-btn" disabled="{{submitting}}" bindtap="submit">
+      {{submitting ? '提交中...' : '提交申请'}}
+    </button>
+  </view>
+</view>

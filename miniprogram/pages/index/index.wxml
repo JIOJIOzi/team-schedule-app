@@ -1,0 +1,118 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+
+  <!-- 顶部装饰条纹 -->
+  <view class="stripe"></view>
+
+  <!-- 群组切换器 -->
+  <scroll-view class="group-tabs" scroll-x enable-flex>
+    <view
+      wx:for="{{groups}}" wx:key="_id"
+      class="gtab {{item._id === currentGroupId ? 'act' : ''}}"
+      bindtap="switchGroup"
+      data-groupid="{{item._id}}"
+      data-groupname="{{item.groupName}}"
+    >{{item.groupName}}</view>
+    <view class="gtab add-gtab" bindtap="goToGroupManage">＋群组</view>
+  </scroll-view>
+
+  <!-- 月份导航 -->
+  <view class="month-nav">
+    <view class="nav-arrow-btn" bindtap="prevMonth">‹</view>
+    <text class="month-title">{{year}} 年 {{month}} 月</text>
+    <view class="nav-arrow-btn" bindtap="nextMonth">›</view>
+  </view>
+
+  <!-- 星期表头 -->
+  <view class="week-header">
+    <view wx:for="{{weekDays}}" wx:key="index" class="week-cell {{index === 0 || index === 6 ? 'weekend' : ''}}">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 日历格子 -->
+  <view class="calendar-grid">
+    <view
+      wx:for="{{calendarDays}}" wx:key="index"
+      class="day-cell {{item.currentMonth ? '' : 'other-month'}} {{item.isToday ? 'today' : ''}} {{item.dateStr === selectedDate ? 'selected' : ''}}"
+      bindtap="selectDay"
+      data-date-str="{{item.dateStr}}"
+    >
+      <text class="day-num">{{item.day}}</text>
+      <view class="dot-row">
+        <view wx:for="{{item.dots}}" wx:for-item="dot" wx:key="index"
+              class="dot" style="background:{{dot.color}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 本周摸鱼统计（周一至周五，按人维度）— 暂时隐藏，不在前端展示 -->
+  <!-- <view wx:if="{{currentGroupId && !loading}}" class="week-stats-panel">
+    <view class="week-stats-header">🐟 本周摸鱼（周一至周五）</view>
+    <block wx:if="{{weekStatsList.length > 0}}">
+      <view wx:for="{{weekStatsList}}" wx:key="openId" class="week-stat-row">
+        <text class="week-stat-name">{{item.name}}</text>
+        <view class="week-stat-nums">
+          <text class="week-stat-total">{{item.weekStr}}</text>
+          <text class="week-stat-sep">·</text>
+          <text class="week-stat-daily">日均 {{item.avgStr}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="week-empty-state">
+      <text class="week-empty-main">本周暂无摸鱼记录</text>
+      <text class="week-empty-sub">全员感动公司，老板含泪颁奖 🏆</text>
+    </view>
+  </view> -->
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">加载日程中...</view>
+
+  <!-- 空群组提示 -->
+  <view wx:if="{{!loading && groups.length === 0}}" class="empty-state" style="margin-top:80rpx">
+    <text class="empty-icon">👥</text>
+    <text>还没有加入任何群组</text>
+    <view class="btn btn-primary" style="margin-top:32rpx;padding:16rpx 48rpx" bindtap="goToGroupManage">去创建 / 加入群组</view>
+  </view>
+
+  <!-- 日期日程面板（选中日期后展示） -->
+  <view wx:if="{{selectedDate}}" class="day-panel">
+
+    <view class="day-panel-header">
+      <text class="day-panel-date">{{selectedDate}}</text>
+      <view class="day-panel-add" bindtap="addSchedule">＋ 新建</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{selectedDaySchedules.length === 0}}" class="day-panel-empty">
+      <text class="empty-icon" style="font-size:48rpx">💪</text>
+      <text>这天没人摸鱼，卷王之地</text>
+    </view>
+
+    <!-- 日程列表 -->
+    <view wx:for="{{selectedDaySchedules}}" wx:key="_id" class="sch-item">
+      <view class="sch-bar" style="background:{{item.typeInfo.color}}"></view>
+      <view class="sch-body">
+        <view class="sch-top">
+          <text class="sch-name">{{item.creatorNickName}}</text>
+          <view class="sch-top-right">
+            <text class="tag {{item.typeInfo.tagClass}}">{{item.typeInfo.label}}</text>
+            <!-- 仅创建者可删除 -->
+            <view
+              wx:if="{{item.creatorId === currentUserId}}"
+              class="sch-delete-btn"
+              catch:tap="deleteSchedule"
+              data-id="{{item._id}}"
+            >🗑</view>
+          </view>
+        </view>
+        <text class="sch-time">{{item.startTimeStr}} — {{item.endTimeStr}}</text>
+        <text wx:if="{{item.destination}}" class="sch-reason">📍 {{item.destination}}</text>
+        <text wx:if="{{item.reason}}" class="sch-reason">{{item.reason}}</text>
+      </view>
+    </view>
+
+  </view>
+
+</view>
+

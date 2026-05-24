@@ -1,0 +1,101 @@
+<!-- pages/approval/list.wxml -->
+<view class="container">
+
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view
+      wx:for="{{tabs}}" wx:key="key"
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="{{item.key}}"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">加载中...</view>
+
+  <!-- 列表 -->
+  <block wx:elif="{{requests.length > 0}}">
+    <view
+      wx:for="{{requests}}" wx:key="_id"
+      class="approval-card"
+      bindtap="viewDetail"
+      data-id="{{item._id}}"
+    >
+      <!-- 卡片头部 -->
+      <view class="card-header">
+        <view class="applicant-info">
+          <text class="applicant-name">{{item.applicantNickName}}</text>
+          <text class="tag {{item.typeInfo.tagClass}}" style="margin-left:12rpx">{{item.typeInfo.label}}</text>
+        </view>
+        <view class="card-meta">
+          <text class="tag {{item.statusInfo.tagClass}}">{{item.statusInfo.label}}</text>
+          <text class="rel-time">{{item.relTime}}</text>
+        </view>
+      </view>
+
+      <!-- 时间 -->
+      <view class="card-time">
+        <text class="time-icon">📅</text>
+        <text>{{item.startDate}}</text>
+        <text class="reason-text" wx:if="{{item.scheduleData.destination}}">· 📍{{item.scheduleData.destination}}</text>
+        <text class="reason-text" wx:if="{{item.scheduleData.reason}}">· {{item.scheduleData.reason}}</text>
+      </view>
+
+      <!-- 已读消息（已处理 tab） -->
+      <view wx:if="{{item.myReadRecord}}" class="my-read-record">
+        <text class="read-label">我的留言：</text>
+        <text class="read-msg">{{item.myReadRecord.message || '已知晓'}}</text>
+      </view>
+
+      <!-- 审批进度条 -->
+      <view class="chain-preview">
+        <view
+          wx:for="{{item.approversChain}}" wx:for-item="step" wx:key="level"
+          class="chain-dot-wrap"
+        >
+          <view class="chain-dot {{step.status === 'done' ? 'done' : step.status === 'pending' ? 'active' : 'wait'}}">
+            {{step.level}}
+          </view>
+          <text class="chain-name">{{step.approverNickName}}</text>
+        </view>
+      </view>
+
+      <!-- 操作提示 / 内联确认 -->
+      <view wx:if="{{activeTab === 'pending' && item.isMyTurn}}" class="inline-confirm" catch:tap="noop">
+        <view class="inline-confirm-divider"></view>
+        <view class="inline-confirm-title">确认已知晓 👀</view>
+        <textarea
+          class="inline-msg-input"
+          placeholder='可选填留言，如"明白了，继续摸"'
+          placeholder-style="font-size:24rpx;color:#bbb;"
+          maxlength="100"
+          auto-height
+          adjust-position="{{false}}"
+          value="{{messageMap[item._id] || ''}}"
+          data-id="{{item._id}}"
+          bindinput="onMsgInput"
+        />
+        <button
+          class="inline-confirm-btn"
+          disabled="{{submittingId === item._id}}"
+          data-id="{{item._id}}"
+          catch:tap="inlineMarkRead"
+        >{{submittingId === item._id ? '提交中...' : '✓  知 道 了 ！'}}</button>
+      </view>
+      <view wx:elif="{{activeTab === 'pending'}}" class="action-hint">
+        <text class="hint-text">点击查看详情 →</text>
+      </view>
+
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <block wx:elif="{{!loading}}">
+    <view class="empty-state">
+      <text class="empty-icon">{{activeTab === 'pending' ? '✅' : '📋'}}</text>
+      <text>{{activeTab === 'pending' ? '暂无待处理审批' : '暂无记录'}}</text>
+    </view>
+  </block>
+
+</view>
