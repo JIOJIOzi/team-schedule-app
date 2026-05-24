@@ -1,7 +1,7 @@
 # 🐟 摸鱼协作平台 · Fish-Sync
 
 > 一款披着「团队日程管理」外衣的摸鱼协同工具。  
-<img width="1048" height="954" alt="8bee2c3c55f7b8b1d733c98e1ee6d245" src="https://github.com/user-attachments/assets/bed59b81-f4da-46c4-b147-74881ce3aa8f" />
+<img width="524" height="477" alt="8bee2c3c55f7b8b1d733c98e1ee6d245" src="https://github.com/user-attachments/assets/bed59b81-f4da-46c4-b147-74881ce3aa8f" />
 
 ---
 
